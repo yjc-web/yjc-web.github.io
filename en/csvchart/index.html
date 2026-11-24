@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2NDZ5XFP5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z2NDZ5XFP5');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Fast Multi-Million Row CSV Waveform Plotter &amp; Log Viewer for Windows — CsvChart Free</title>
+  <meta name="description" content="Open and plot multi-million-row CSV, TSV, and equipment sensor log files in seconds at 60 FPS — without Excel's 1,048,576-row limit or chart freezes. Features multi-Y axes, split lanes, synchronized virtual data table, and oscilloscope A-B dual cursors." />
+  <meta name="keywords" content="large CSV viewer Windows, multi-million row CSV plotter, open CSV larger than 1048576 rows, CSV waveform viewer, time-series log analyzer, multi-Y axis CSV graph, oscilloscope CSV viewer, TSV plotter, Kst alternative, FlowCSV alternative, CsvChart" />
+  <meta name="author" content="FlowSuiteYJC" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <link rel="canonical" href="https://yjc-web.github.io/en/csvchart/" />
+  <link rel="alternate" hreflang="en" href="https://yjc-web.github.io/en/csvchart/" />
+  <link rel="alternate" hreflang="ko" href="https://yjc-web.github.io/csvchart/" />
+  <link rel="alternate" hreflang="x-default" href="https://yjc-web.github.io/en/csvchart/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="software" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:url" content="https://yjc-web.github.io/en/csvchart/" />
+  <meta property="og:title" content="CsvChart — High-Speed Multi-Million Row CSV Waveform Plotter &amp; Log Viewer" />
+  <meta property="og:description" content="Plot millions of CSV, TSV, and sensor log rows at 60 FPS on Windows 10/11. Multi-Y axes, synchronized virtual table, and A-B dual measurement cursors — 100% offline." />
+  <meta property="og:image" content="https://yjc-web.github.io/assets/CsvChart_VisualGuide_EN.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CsvChart — Fast Multi-Million Row CSV Waveform Plotter for Windows" />
+  <meta name="twitter:description" content="Bypass Excel's 1,048,576-row limit. Render massive CSV/TSV/LOG waveforms at 60 FPS with multi-Y axes and A-B cursors." />
+  <meta name="twitter:image" content="https://yjc-web.github.io/assets/CsvChart_VisualGuide_EN.png" />
+
+  <link rel="icon" type="image/png" href="../../assets/CsvChart_150x150.png" />
+
+  <!-- Schema.org: SoftwareApplication + BreadcrumbList + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "FlowSuite Home", "item": "https://yjc-web.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "CsvChart CSV Waveform Plotter", "item": "https://yjc-web.github.io/en/csvchart/" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "CsvChart",
+        "alternateName": "CsvChart — Fast CSV Viewer & Waveform Plotter",
+        "operatingSystem": "Windows 10, Windows 11 (x64)",
+        "applicationCategory": "DeveloperApplication",
+        "softwareVersion": "1.0.1",
+        "url": "https://yjc-web.github.io/en/csvchart/",
+        "downloadUrl": "https://apps.microsoft.com/detail/9NMLL3PZ6PW8",
+        "screenshot": "https://yjc-web.github.io/assets/csvchart/en_1_waveform_table.png",
+        "featureList": [
+          "Instant 60 FPS waveform plotting for multi-million-row CSV, TSV, and LOG files beyond Excel's 1,048,576-row limit",
+          "Lossless Min/Max pyramid (LOD) rendering preserves every microsecond transient spike",
+          "Color-matched Multi-Y-Axis Overlay (up to 5 simultaneous scales) and independent Split lane views",
+          "Two-way instant sync between waveform clicks and virtualized raw data table",
+          "Oscilloscope-grade A-B dual cursors (dt, Hz, dy, slope, min/max/avg) and threshold Peak Jumper",
+          "100% local offline processing on your PC — zero cloud uploads"
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "FlowSuiteYJC",
+          "url": "https://yjc-web.github.io/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I open and plot a CSV file larger than Excel's 1,048,576-row limit on Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Microsoft Excel truncates CSV files at 1,048,576 rows and freezes when plotting tens of thousands of points. CsvChart uses a streaming parser and multi-resolution Min/Max pyramid (LOD) engine to open and plot millions of CSV, TSV, and LOG rows in seconds at smooth 60 FPS on Windows 10 and 11."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can CsvChart plot multiple channels with different units (like RPM, bar, and °C) on separate Y-axes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. CsvChart supports color-matched Multi-Y-Axis scales in Overlay mode (up to 5 simultaneous left/right axes) as well as a dedicated Split mode that gives every channel its own independent horizontal lane so low-amplitude signals are never flattened."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does CsvChart upload my confidential engineering or sensor CSV files to the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. CsvChart runs 100% locally and offline on your Windows PC. Your CSV, TSV, and equipment log files never leave your machine, making it safe for proprietary semiconductor, automotive CAN, battery BMS, PLC, and laboratory datasets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I click a spike on the graph to jump directly to that exact row in the raw CSV table?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Clicking any point on the waveform instantly scrolls the synchronized virtual data table to that exact timestamp row among millions of records. Pro users can also press Ctrl+J to step through threshold-exceeding anomalies automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in the Free Edition vs. Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Free Edition is free forever for personal and commercial use, including unlimited single-file CSV/TSV/LOG loading, 60 FPS zooming/panning, Multi-Y Overlay and Split modes, synchronized virtual data table with filtering/copy, and high-res PNG export (Ctrl+S). Multi-day file merging, 24-hour Daily overlay comparison, A-B dual measurement cursors, Peak Jumper, and Excel (.xlsx) reports include a 14-day free trial and an optional one-time lifetime Pro upgrade (no subscription)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(6,182,212,0.4); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-ghost {
+      padding: 7px 13px; border-radius: 9px; font-size: 0.84rem; font-weight: 600;
+      color: #cbd5e1; border: 1px solid var(--border); background: rgba(30,41,59,0.7);
+      transition: 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: #fff; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px; font-weight: 800; font-size: 0.98rem;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #fff; box-shadow: 0 10px 28px rgba(6, 182, 212, 0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(6, 182, 212, 0.42); }
+    .btn-sm { padding: 8px 15px; font-size: 0.84rem; border-radius: 9px; }
+
+    .hero {
+      padding: 64px 0 48px;
+      background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.16), transparent 62%);
+    }
+    .breadcrumb { font-size: 0.82rem; color: var(--muted); margin-bottom: 18px; }
+    .breadcrumb a:hover { color: var(--cyan); text-decoration: underline; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge {
+      padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: rgba(6, 182, 212, 0.12); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+    .badge.green { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    h1 {
+      font-size: clamp(1.9rem, 4.1vw, 2.95rem);
+      line-height: 1.2; font-weight: 900; letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    h1 .accent {
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-lead { font-size: 1.08rem; color: #cbd5e1; max-width: 840px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .cta-note { font-size: 0.82rem; color: var(--muted); }
+    .hero-shot {
+      margin-top: 36px; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); background: #0f172a;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .hero-shot img { width: 100%; height: auto; display: block; }
+
+    section { padding: 64px 0; border-top: 1px solid rgba(51, 65, 85, 0.5); }
+    .sec-kicker { color: #38bdf8; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 800; margin-bottom: 14px; letter-spacing: -0.015em; }
+    .sec-desc { color: var(--muted); max-width: 760px; margin-bottom: 34px; font-size: 0.98rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; color: #f1f5f9; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .card .tag { display: inline-block; font-size: 0.74rem; font-weight: 700; color: #fca5a5; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); padding: 2px 8px; border-radius: 6px; margin-bottom: 10px; }
+    .card .tag.solve { color: #6ee7b7; background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.3); }
+
+    .feature-list { display: flex; flex-direction: column; gap: 36px; }
+    .feature-row {
+      display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+    }
+    @media (min-width: 860px) {
+      .feature-row { grid-template-columns: 5fr 7fr; padding: 30px; }
+    }
+    .feature-row h3 { font-size: 1.28rem; font-weight: 800; margin-bottom: 10px; }
+    .feature-row p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 14px; }
+    .feature-row ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.88rem; color: var(--muted); }
+    .feature-row li::before { content: "✓ "; color: var(--cyan); font-weight: 800; }
+    .feature-row img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+
+    .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; font-size: 0.92rem; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid rgba(51, 65, 85, 0.6); }
+    th { background: #0f172a; font-weight: 800; color: #e2e8f0; }
+    th.hl, td.hl { background: rgba(6, 182, 212, 0.09); border-left: 1px solid rgba(6, 182, 212, 0.35); border-right: 1px solid rgba(6, 182, 212, 0.35); }
+    th.hl { color: #67e8f9; }
+    .yes { color: #34d399; font-weight: 700; }
+    .no { color: #f87171; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .plan-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: #cbd5e1; }
+    .plan-list li::before { content: "• "; color: var(--cyan); font-weight: 900; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    summary { font-weight: 700; font-size: 1rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--cyan); font-size: 1.25rem; font-weight: 800; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 12px; color: #cbd5e1; font-size: 0.93rem; padding-top: 12px; border-top: 1px solid rgba(51,65,85,0.5); }
+
+    footer { padding: 42px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../../" class="brand" title="Back to FlowSuite Home">
+        <img src="../../assets/CsvChart_150x150.png" alt="CsvChart Logo" width="34" height="34" />
+        <span>CsvChart <small style="color:#67e8f9;font-weight:700;font-size:0.78rem;">by FlowSuite</small></span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary Navigation">
+        <a href="#features" class="btn-ghost">Features</a>
+        <a href="#comparison" class="btn-ghost">vs. Excel</a>
+        <a href="#faq" class="btn-ghost">FAQ</a>
+        <a href="../../csvchart/" class="btn-ghost" hreflang="ko">🌐 한국어</a>
+        <a href="https://apps.microsoft.com/detail/9NMLL3PZ6PW8" data-store-id="9NMLL3PZ6PW8" class="btn-primary btn-sm">Get Free on Microsoft Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../../">FlowSuite Home</a> &rsaquo; <span>CsvChart Waveform Plotter &amp; Log Viewer</span>
+        </div>
+        <div class="badges">
+          <span class="badge">Bypass Excel's 1,048,576-Row Limit</span>
+          <span class="badge green">Free Core Forever · 100% Offline Local Engine</span>
+          <span class="badge">Windows 10 / 11 (x64)</span>
+        </div>
+        <h1>
+          Open &amp; Plot Multi-Million-Row CSV, TSV &amp; Sensor Logs<br />
+          <span class="accent">at Smooth 60 FPS — Without Excel Freezes</span>
+        </h1>
+        <p class="hero-lead">
+          <strong>CsvChart</strong> is a high-speed desktop waveform plotter and time-series log analyzer built for engineers, researchers, and data analysts.
+          Inspect massive semiconductor equipment logs, PLC/inverter traces, battery BMS cycles, automotive CAN exports, and oscilloscope CSVs with independent
+          <strong>Multi-Y axes</strong>, a synchronized virtual data table, and <strong>A–B measurement cursors</strong>.
+        </p>
+        <div class="cta-row">
+          <a href="https://apps.microsoft.com/detail/9NMLL3PZ6PW8" data-store-id="9NMLL3PZ6PW8" class="btn-primary">
+            <span>⊞ Download Free from Microsoft Store</span>
+          </a>
+          <a href="../../#csvchart" class="btn-ghost" style="padding:13px 20px;font-size:0.94rem;">
+            ⚡ Try Interactive Live UI in Browser
+          </a>
+        </div>
+        <p class="cta-note">
+          ✓ No Sign-up Required &nbsp;|&nbsp; ✓ 100% Local Processing (Zero Cloud Uploads) &nbsp;|&nbsp; ✓ Official MSIX Signed Package
+        </p>
+
+        <div class="hero-shot">
+          <img src="../../assets/CsvChart_VisualGuide_EN.png" alt="CsvChart Multi-Million Row CSV Waveform Plotter and Virtual Data Table 3-Step Visual Guide" width="1920" height="1080" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PAIN POINTS -->
+    <section id="why">
+      <div class="container">
+        <div class="sec-kicker">BUILT FOR REAL ENGINEERING LOGS</div>
+        <h2>Stop Fighting Spreadsheet Row Limits and Laggy Scripts</h2>
+        <p class="sec-desc">When a single 24-hour 100 Hz sensor log contains 8.64 million rows, spreadsheets truncate your data and scripting slows down root-cause analysis.</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">Excel Bottleneck</span>
+            <h3>Truncated at 1,048,576 Rows &amp; Frozen Charts</h3>
+            <p>Microsoft Excel silently drops rows past 1,048,576 and hangs for minutes trying to render line charts with even 100,000 time-series points.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Scripting Overhead</span>
+            <h3>Repetitive Python Boilerplate Just to Inspect a Spike</h3>
+            <p>Writing custom Matplotlib multi-axis boilerplate every time you need to zoom into a 5-millisecond pressure transient wastes valuable lab and fab time.</p>
+          </div>
+          <div class="card">
+            <span class="tag solve">The CsvChart Solution</span>
+            <h3>Drag, Drop &amp; Zoom Millions of Rows at 60 FPS</h3>
+            <p>Our multi-resolution Min/Max pyramid (LOD) engine preserves every single-sample transient peak while keeping pan, zoom, and raw-row lookup instantaneous.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 VISUAL FEATURES -->
+    <section id="features">
+      <div class="container">
+        <div class="sec-kicker">KEY CAPABILITIES</div>
+        <h2>Everything You Need to Diagnose Time-Series CSV Logs</h2>
+        <p class="sec-desc">Designed like a digital storage oscilloscope for massive tabular CSV, TSV, and equipment log files.</p>
+
+        <div class="feature-list">
+          <article class="feature-row">
+            <div>
+              <h3>1. Multi-Million-Row 60 FPS Plotting &amp; Two-Way Table Sync</h3>
+              <p>Load hundreds of megabytes or gigabytes of CSV/TSV/LOG data in seconds. Scroll your mouse wheel to zoom smoothly from 24 hours down to milliseconds, and click any waveform point to jump straight to that exact row in the virtual table.</p>
+              <ul>
+                <li>Min/Max envelope pyramid ensures 1-sample spikes never disappear when zoomed out</li>
+                <li>Instant timestamp/text row filtering and clipboard export</li>
+                <li>One-keystroke high-resolution PNG chart capture (Ctrl+S)</li>
+              </ul>
+            </div>
+            <img src="../../assets/csvchart/en_1_waveform_table.png" alt="Multi-million-row CSV 60 FPS waveform plotting synchronized with virtual raw data table" width="1920" height="1080" loading="lazy" />
+          </article>
+
+          <article class="feature-row">
+            <div>
+              <h3>2. Distortion-Free Multi-Y-Axis Overlay &amp; Split Lanes</h3>
+              <p>Plotting Motor Speed (0–3000 RPM), Pipe Pressure (0–10 bar), and Bearing Temp (20–90 °C) on a single Y-axis crushes small-unit signals into flat lines. CsvChart gives every signal clear visual scale.</p>
+              <ul>
+                <li>Color-matched Left &amp; Right Multi-Y axes in Overlay mode (up to 5 simultaneous scales)</li>
+                <li>1-click Split View separates each channel into its own dedicated horizontal track</li>
+                <li>Save recurring sensor channel groups as reusable Presets (★)</li>
+              </ul>
+            </div>
+            <img src="../../assets/csvchart/en_3_split_multiy.png" alt="Independent Multi-Y-Axis overlay and Split lane view for multi-sensor CSV waveforms" width="1920" height="1080" loading="lazy" />
+          </article>
+
+          <article class="feature-row">
+            <div>
+              <h3>3. Oscilloscope A–B Dual Cursors &amp; Threshold Peak Jumper</h3>
+              <p>Drop vertical A and B measurement cursors anywhere on the trace to compute time delta (Δt), equivalent frequency (Hz), amplitude delta (Δy), slew rate/slope, and window Min/Max/Avg instantaneously.</p>
+              <ul>
+                <li>Real-time Δt, Hz, Δy, slope, and range statistics readout</li>
+                <li>Peak Event Jumper (Ctrl+J) steps directly from anomaly spike to spike</li>
+                <li>Pinpoint equipment faults and control-loop overshoot in seconds</li>
+              </ul>
+            </div>
+            <img src="../../assets/csvchart/en_2_dual_cursor_peak.png" alt="Oscilloscope A-B dual measurement cursors and threshold peak jumper in CsvChart" width="1920" height="1080" loading="lazy" />
+          </article>
+
+          <article class="feature-row">
+            <div>
+              <h3>4. Multi-Day Folder Merge &amp; 24-Hour Daily Overlay Comparison</h3>
+              <p>Stop manually concatenating daily equipment CSV exports. Scan date-organized folders to stitch up to 30 days into one continuous timeline, or stack multiple days onto a shared 00:00–24:00 clock to spot daily drift.</p>
+              <ul>
+                <li>Universal multi-file append (+ Merge) with automatic timestamp ordering</li>
+                <li>24-hour Daily overlay tab compares baseline days against fault days</li>
+                <li>Export clean summary statistics and sliced intervals to Excel (.xlsx)</li>
+              </ul>
+            </div>
+            <img src="../../assets/csvchart/en_4_daily_overlay.png" alt="Multi-day CSV log merge and 24-hour 00:00-24:00 daily waveform overlay comparison" width="1920" height="1080" loading="lazy" />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section id="comparison">
+      <div class="container">
+        <div class="sec-kicker">SIDE-BY-SIDE COMPARISON</div>
+        <h2>CsvChart vs. Excel, Plain CSV Viewers &amp; Python Scripts</h2>
+        <p class="sec-desc">See why engineers keep CsvChart pinned as their default `.csv`, `.tsv`, and `.log` waveform inspector on Windows.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="hl">CsvChart</th>
+                <th>Microsoft Excel</th>
+                <th>Plain CSV Table Viewers</th>
+                <th>Python (Matplotlib)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Open &gt; 1,048,576 Rows</strong></td>
+                <td class="hl"><span class="yes">✓ Multi-million rows seamlessly</span></td>
+                <td><span class="no">✗ Hard limit at 1,048,576 rows</span></td>
+                <td>Table text only</td>
+                <td>Requires custom script</td>
+              </tr>
+              <tr>
+                <td><strong>Interactive Pan &amp; Zoom Speed</strong></td>
+                <td class="hl"><span class="yes">✓ Locked 60 FPS (LOD pyramid)</span></td>
+                <td><span class="no">✗ Freezes on large line charts</span></td>
+                <td><span class="no">✗ No waveform plotting</span></td>
+                <td>Sluggish on millions of points</td>
+              </tr>
+              <tr>
+                <td><strong>Transient Spike Preservation</strong></td>
+                <td class="hl"><span class="yes">✓ Lossless per-pixel Min/Max</span></td>
+                <td>Risk of decimation loss</td>
+                <td><span class="no">✗ N/A</span></td>
+                <td>Manual LTTB/MinMax coding needed</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-Y Axes &amp; Split Lanes</strong></td>
+                <td class="hl"><span class="yes">✓ 1-Click (up to 5 axes / Split)</span></td>
+                <td>Max 2 axes, tedious setup</td>
+                <td><span class="no">✗ Unsupported</span></td>
+                <td>Dozens of lines of axis code</td>
+              </tr>
+              <tr>
+                <td><strong>Click Graph &rarr; Jump to Raw Row</strong></td>
+                <td class="hl"><span class="yes">✓ Instant 2-way table sync</span></td>
+                <td><span class="no">✗ Impractical at scale</span></td>
+                <td><span class="no">✗ No chart</span></td>
+                <td><span class="no">✗ No linked table</span></td>
+              </tr>
+              <tr>
+                <td><strong>A–B Dual Cursors (Δt · Hz · Δy)</strong></td>
+                <td class="hl"><span class="yes">✓ Built-in + Peak Jumper</span></td>
+                <td><span class="no">✗ Manual cell formulas</span></td>
+                <td><span class="no">✗ Unsupported</span></td>
+                <td><span class="no">✗ Not built-in</span></td>
+              </tr>
+              <tr>
+                <td><strong>Zero Setup &amp; 100% Offline</strong></td>
+                <td class="hl"><span class="yes">✓ Instant native Windows app</span></td>
+                <td>Offline</td>
+                <td>Varies</td>
+                <td>Requires Python environment</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE VS PRO -->
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-kicker">SIMPLE, HONEST LICENSING</div>
+        <h2>Free Forever Core Viewer — Zero Subscriptions</h2>
+        <p class="sec-desc">Single-file multi-million-row CSV/TSV/LOG inspection is 100% free forever for both personal and commercial work.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge green">Free Forever ($0)</span>
+            <h3 style="margin-top:12px;font-size:1.3rem;">Free Core Edition</h3>
+            <ul class="plan-list">
+              <li>Unlimited single-file CSV, TSV, and LOG row count</li>
+              <li>Smooth 60 FPS zooming/panning &amp; Multi-Y-Axis Overlay mode</li>
+              <li>Independent per-channel Split lane view</li>
+              <li>Full synchronized virtual data table with instant search &amp; copy</li>
+              <li>High-resolution PNG waveform export (Ctrl+S) · Commercial use allowed</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color: rgba(6,182,212,0.5);">
+            <span class="badge">Includes 14-Day Full Pro Trial</span>
+            <h3 style="margin-top:12px;font-size:1.3rem;">Pro Lifetime Upgrade (One-Time)</h3>
+            <ul class="plan-list">
+              <li>Multi-day / multi-file merge (+ Merge) &amp; automated folder scanner</li>
+              <li>24-hour Daily (00:00–24:00) waveform overlay comparison tab</li>
+              <li>Oscilloscope A–B dual measurement cursors (Δt, Hz, Δy, slope, stats)</li>
+              <li>Threshold Peak Event Jumper (Ctrl+J) &amp; saved Channel Presets (★)</li>
+              <li>Formatted Excel (.xlsx) engineering summary &amp; slice reports</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-kicker">FREQUENTLY ASKED QUESTIONS</div>
+        <h2>Frequently Asked Questions</h2>
+        <p class="sec-desc">Common questions about row capacity, multi-axis scaling, and offline data security.</p>
+
+        <div class="faq-list">
+          <details open>
+            <summary>How do I open and plot a CSV file larger than Excel's 1,048,576-row limit on Windows?</summary>
+            <p>Microsoft Excel truncates CSV files at 1,048,576 rows and freezes when plotting tens of thousands of points. CsvChart uses a streaming parser and multi-resolution Min/Max pyramid (LOD) engine to open and plot millions of CSV, TSV, and LOG rows in seconds at smooth 60 FPS on Windows 10 and 11.</p>
+          </details>
+          <details>
+            <summary>Can CsvChart plot multiple channels with different units (like RPM, bar, and °C) on separate Y-axes?</summary>
+            <p>Yes. CsvChart supports color-matched Multi-Y-Axis scales in Overlay mode (up to 5 simultaneous left/right axes) as well as a dedicated Split mode that gives every channel its own independent horizontal lane so low-amplitude signals are never flattened.</p>
+          </details>
+          <details>
+            <summary>Does CsvChart upload my confidential engineering or sensor CSV files to the cloud?</summary>
+            <p>Never. CsvChart runs 100% locally and offline on your Windows PC. Your CSV, TSV, and equipment log files never leave your machine, making it safe for proprietary semiconductor, automotive CAN, battery BMS, PLC, and laboratory datasets.</p>
+          </details>
+          <details>
+            <summary>Can I click a spike on the graph to jump directly to that exact row in the raw CSV table?</summary>
+            <p>Yes. Clicking any point on the waveform instantly scrolls the synchronized virtual data table to that exact timestamp row among millions of records. Pro users can also press Ctrl+J to step through threshold-exceeding anomalies automatically.</p>
+          </details>
+          <details>
+            <summary>Is the Free Edition allowed for commercial or company engineering use?</summary>
+            <p>Yes! Core single-file CSV/TSV/LOG viewing, Multi-Y and Split charts, synchronized table lookup, and PNG export are completely free for both personal and commercial workplace use with no time limits.</p>
+          </details>
+        </div>
+
+        <div style="margin-top:44px;text-align:center;padding:36px 24px;border-radius:20px;background:linear-gradient(135deg,rgba(6,182,212,0.14),rgba(37,99,235,0.14));border:1px solid rgba(6,182,212,0.35);">
+          <h2 style="margin-bottom:10px;">Plot Multi-Million-Row CSV Files in Seconds</h2>
+          <p style="color:#cbd5e1;margin-bottom:22px;font-size:0.96rem;">Clean 1-click install from Microsoft Store — zero dependencies, zero bloatware.</p>
+          <a href="https://apps.microsoft.com/detail/9NMLL3PZ6PW8" data-store-id="9NMLL3PZ6PW8" class="btn-primary">
+            ⊞ Get CsvChart Free on Microsoft Store
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 FlowSuiteYJC (yjc-web). All rights reserved.</div>
+      <div class="footer-links">
+        <a href="../../">FlowSuite 11-Utility Suite</a>
+        <a href="../../csvchart/" hreflang="ko">한국어 페이지</a>
+        <a href="../../privacy-csvchart.html">Privacy Policy</a>
+        <a href="../../eula.html">Terms of Use (EULA)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Launch native Microsoft Store app directly on Windows to eliminate intermediate web bounce
+    document.querySelectorAll('a[data-store-id]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var id = link.getAttribute('data-store-id');
+        var isWin = /Windows/i.test(navigator.userAgent || '');
+        if (typeof gtag === 'function') {
+          gtag('event', 'store_cta_click', { app_name: 'CsvChart', lang: 'en', is_windows: isWin });
+        }
+        if (isWin && id && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+          e.preventDefault();
+          window.location.href = 'ms-windows-store://pdp/?productid=' + id;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

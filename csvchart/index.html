@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2NDZ5XFP5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z2NDZ5XFP5');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="naver-site-verification" content="a11e6b7a257cfad11129aeb71b317a3f6d2ededc" />
+
+  <title>대용량 CSV 뷰어 &amp; 파형 그래프 분석기 (엑셀 104만 행 제한 해결) — CsvChart 무료 다운로드</title>
+  <meta name="description" content="엑셀에서 멈추거나 104만 행 제한으로 잘리는 수백만 행 대용량 CSV·TSV·설비 센서 로그 파일을 단 1초 만에 60FPS 파형 차트와 연동 테이블로 여는 무료 윈도우 프로그램 CsvChart. 다중 Y축(Multi-Y), 오실로스코프 A-B 듀얼 커서 계측, 피크 탐색 지원." />
+  <meta name="keywords" content="대용량 CSV 뷰어, 대용량 CSV 열기, 엑셀 104만행 초과, CSV 파형 그래프, CSV 차트 프로그램, 시계열 로그 분석기, 설비 센서 로그 파형, PLC 로그 뷰어, 오실로스코프 CSV, TSV 뷰어, CsvChart" />
+  <meta name="author" content="FlowSuiteYJC" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <link rel="canonical" href="https://yjc-web.github.io/csvchart/" />
+  <link rel="alternate" hreflang="ko" href="https://yjc-web.github.io/csvchart/" />
+  <link rel="alternate" hreflang="en" href="https://yjc-web.github.io/en/csvchart/" />
+  <link rel="alternate" hreflang="x-default" href="https://yjc-web.github.io/en/csvchart/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="software" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://yjc-web.github.io/csvchart/" />
+  <meta property="og:title" content="대용량 CSV 뷰어 &amp; 60FPS 파형 그래프 분석기 — CsvChart (Windows 무료)" />
+  <meta property="og:description" content="엑셀 104만 행 한계 없이 수백만 행 CSV·설비 센서 로그를 1초 만에 다중 Y축 파형 차트와 연동 테이블로 시각화하세요. 100% 로컬 오프라인 처리." />
+  <meta property="og:image" content="https://yjc-web.github.io/assets/CsvChart_VisualGuide_KO.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="대용량 CSV 뷰어 &amp; 파형 그래프 분석기 — CsvChart" />
+  <meta name="twitter:description" content="엑셀 멈춤 없는 수백만 행 CSV·TSV·로그 60FPS 파형 차트 &amp; A-B 듀얼 커서 계측기 (Windows 10/11 무료)" />
+  <meta name="twitter:image" content="https://yjc-web.github.io/assets/CsvChart_VisualGuide_KO.png" />
+
+  <link rel="icon" type="image/png" href="../assets/CsvChart_150x150.png" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- Schema.org: SoftwareApplication + BreadcrumbList + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "FlowSuite 홈", "item": "https://yjc-web.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "CsvChart 대용량 CSV 파형 뷰어", "item": "https://yjc-web.github.io/csvchart/" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "CsvChart",
+        "alternateName": "CsvChart 대용량 CSV 뷰어 & 파형 차트 분석기",
+        "operatingSystem": "Windows 10, Windows 11 (x64)",
+        "applicationCategory": "DeveloperApplication",
+        "softwareVersion": "1.0.1",
+        "url": "https://yjc-web.github.io/csvchart/",
+        "downloadUrl": "https://apps.microsoft.com/detail/9NMLL3PZ6PW8",
+        "screenshot": "https://yjc-web.github.io/assets/csvchart/ko_1_waveform_table.png",
+        "featureList": [
+          "엑셀 104만 행 제한을 넘는 수백만 행 대용량 CSV·TSV·LOG 초고속 로딩",
+          "다중 해상도 Min/Max 피라미드(LOD) 기반 끊김 없는 60FPS 파형 줌·팬",
+          "채널별 독립 다중 Y축(Multi-Y) 겹쳐 보기 및 분할(Split) 뷰",
+          "파형 클릭 시 가상화 원본 데이터 테이블 해당 행 양방향 즉시 동기화",
+          "오실로스코프 A-B 듀얼 계측 커서(Δt, 주파수 Hz, Δy, 기울기) 및 피크 자동 점프",
+          "100% 로컬 PC 오프라인 처리로 사내 설비·연구 보안 데이터 유출 제로"
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "FlowSuiteYJC",
+          "url": "https://yjc-web.github.io/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "엑셀 104만 행(1,048,576행)을 초과하는 대용량 CSV 파일도 잘리지 않고 열리나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. Microsoft Excel은 시트당 1,048,576행 제한이 있고 수십만 행만 차트로 그려도 멈춤 현상이 발생하지만, CsvChart는 스트리밍 파서와 다중 해상도 Min/Max 피라미드(LOD) 엔진을 사용하여 수백만~수천만 행 규모의 대용량 CSV·TSV·LOG 파일도 누락 없이 몇 초 만에 로드하고 60FPS로 부드럽게 확대·축소합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "온도(°C), 압력(bar), 모터 회전수(RPM)처럼 값의 단위와 스케일이 다른 여러 채널을 한 화면에 겹쳐 볼 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. Overlay(겹침) 모드에서 채널별 색상과 일치하는 다중 Y축(Multi-Y Axis, 좌·우 최대 5개 동시 스케일 표시)을 지원하며, 채널을 개별 레인으로 분리해 보는 Split(분할) 뷰도 클릭 한 번으로 전환할 수 있어 미세한 압력 변화가 큰 숫자 채널에 묻히지 않습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "사내 보안이 중요한 반도체·배터리·설비 로그인데 외부 서버로 데이터가 전송되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "전혀 전송되지 않습니다. CsvChart는 모든 CSV·TSV·LOG 파일을 사용자 PC 로컬 메모리와 디스크에서만 100% 오프라인으로 분석하며, 클라우드 업로드나 외부 데이터 수집을 일절 수행하지 않습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "그래프에서 비정상적으로 튄 스파이크(피크)가 원본 CSV 몇 번째 줄인지 바로 찾을 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "차트 위 파형 지점을 클릭하면 하단 가상 데이터 테이블이 수백만 행 중 해당 타임스탬프 행으로 0.1초 만에 자동 스크롤되어 정확한 원본 값을 보여줍니다. 또한 임계값 초과 스파이크를 순차 탐색하는 피크 이벤트 점퍼(Ctrl+J) 기능도 제공합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "무료 버전으로 어디까지 사용할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "단일 대용량 CSV·TSV·LOG 파일 무제한 열람, 60FPS 파형 줌·팬, 다중 Y축 Overlay 및 Split 뷰, 가상 데이터 테이블 양방향 연동·검색·복사, 고해상도 PNG 차트 저장(Ctrl+S) 등 핵심 뷰어 기능은 기간 제한 없이 평생 무료로 제공됩니다. 다중 일자 파일 병합, 24시간 일별 비교, A-B 듀얼 커서 계측, 피크 점프, 엑셀 리포트는 14일 무료 체험 후 일회성 평생 Pro 애드온으로 영구 소장할 수 있습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --cyan-hover: #0891b2;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(6,182,212,0.4); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-ghost {
+      padding: 7px 13px; border-radius: 9px; font-size: 0.84rem; font-weight: 600;
+      color: #cbd5e1; border: 1px solid var(--border); background: rgba(30,41,59,0.7);
+      transition: 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: #fff; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px; font-weight: 800; font-size: 0.98rem;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #fff; box-shadow: 0 10px 28px rgba(6, 182, 212, 0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(6, 182, 212, 0.42); }
+    .btn-sm { padding: 8px 15px; font-size: 0.84rem; border-radius: 9px; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.16), transparent 62%);
+    }
+    .breadcrumb { font-size: 0.82rem; color: var(--muted); margin-bottom: 18px; }
+    .breadcrumb a:hover { color: var(--cyan); text-decoration: underline; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge {
+      padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: rgba(6, 182, 212, 0.12); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+    .badge.green { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      line-height: 1.24; font-weight: 900; letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    h1 .accent {
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-lead { font-size: 1.08rem; color: #cbd5e1; max-width: 820px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .cta-note { font-size: 0.82rem; color: var(--muted); }
+    .hero-shot {
+      margin-top: 36px; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); background: #0f172a;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .hero-shot img { width: 100%; height: auto; display: block; }
+
+    /* Sections */
+    section { padding: 64px 0; border-top: 1px solid rgba(51, 65, 85, 0.5); }
+    .sec-kicker { color: #38bdf8; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 800; margin-bottom: 14px; letter-spacing: -0.015em; }
+    .sec-desc { color: var(--muted); max-width: 760px; margin-bottom: 34px; font-size: 0.98rem; }
+
+    /* Pain points 3-grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; color: #f1f5f9; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .card .tag { display: inline-block; font-size: 0.74rem; font-weight: 700; color: #fca5a5; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); padding: 2px 8px; border-radius: 6px; margin-bottom: 10px; }
+    .card .tag.solve { color: #6ee7b7; background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.3); }
+
+    /* Feature showcases */
+    .feature-list { display: flex; flex-direction: column; gap: 36px; }
+    .feature-row {
+      display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+    }
+    @media (min-width: 860px) {
+      .feature-row { grid-template-columns: 5fr 7fr; padding: 30px; }
+    }
+    .feature-row h3 { font-size: 1.28rem; font-weight: 800; margin-bottom: 10px; }
+    .feature-row p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 14px; }
+    .feature-row ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.88rem; color: var(--muted); }
+    .feature-row li::before { content: "✓ "; color: var(--cyan); font-weight: 800; }
+    .feature-row img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; font-size: 0.92rem; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid rgba(51, 65, 85, 0.6); }
+    th { background: #0f172a; font-weight: 800; color: #e2e8f0; }
+    th.hl, td.hl { background: rgba(6, 182, 212, 0.09); border-left: 1px solid rgba(6, 182, 212, 0.35); border-right: 1px solid rgba(6, 182, 212, 0.35); }
+    th.hl { color: #67e8f9; }
+    .yes { color: #34d399; font-weight: 700; }
+    .no { color: #f87171; }
+
+    /* Pricing / Free vs Pro */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .plan-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: #cbd5e1; }
+    .plan-list li::before { content: "• "; color: var(--cyan); font-weight: 900; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    summary { font-weight: 700; font-size: 1rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--cyan); font-size: 1.25rem; font-weight: 800; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 12px; color: #cbd5e1; font-size: 0.93rem; padding-top: 12px; border-top: 1px solid rgba(51,65,85,0.5); }
+
+    /* Footer */
+    footer { padding: 42px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand" title="FlowSuite 홈으로 이동">
+        <img src="../assets/CsvChart_150x150.png" alt="CsvChart 아이콘" width="34" height="34" />
+        <span>CsvChart <small style="color:#67e8f9;font-weight:700;font-size:0.78rem;">by FlowSuite</small></span>
+      </a>
+      <nav class="nav-actions" aria-label="주요 메뉴">
+        <a href="#features" class="btn-ghost">핵심 기능</a>
+        <a href="#comparison" class="btn-ghost">엑셀 비교</a>
+        <a href="#faq" class="btn-ghost">FAQ</a>
+        <a href="../en/csvchart/" class="btn-ghost" hreflang="en">🌐 English</a>
+        <a href="https://apps.microsoft.com/detail/9NMLL3PZ6PW8" data-store-id="9NMLL3PZ6PW8" class="btn-primary btn-sm">Microsoft Store 무료 설치</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../">FlowSuite 홈</a> &rsaquo; <span>CsvChart 대용량 CSV 파형 뷰어</span>
+        </div>
+        <div class="badges">
+          <span class="badge">엑셀 1,048,576행 제한 완벽 해결</span>
+          <span class="badge green">핵심 뷰어 평생 무료 · 100% 로컬 오프라인</span>
+          <span class="badge">Windows 10 / 11 (64-bit)</span>
+        </div>
+        <h1>
+          엑셀에서 멈추는 수백만 행 대용량 CSV·센서 로그,<br />
+          <span class="accent">단 1초 만에 60FPS 파형 그래프로 여는 법</span>
+        </h1>
+        <p class="hero-lead">
+          <strong>CsvChart</strong>는 반도체·디스플레이 설비 로그, PLC·모터 인버터, 배터리 충방전(BMS), 오실로스코프 시계열 데이터처럼
+          엑셀에서 열리지 않거나 차트 생성 시 응답 없음으로 멈추는 수백만 행 <strong>CSV · TSV · LOG</strong> 파일을
+          즉시 다중 Y축 파형과 연동 데이터 테이블로 시각화하는 윈도우 전용 엔지니어링 분석기입니다.
+        </p>
+        <div class="cta-row">
+          <a href="https://apps.microsoft.com/detail/9NMLL3PZ6PW8" data-store-id="9NMLL3PZ6PW8" class="btn-primary">
+            <span>⊞ Microsoft Store에서 무료 다운로드</span>
+          </a>
+          <a href="../#csvchart" class="btn-ghost" style="padding:13px 20px;font-size:0.94rem;">
+            ⚡ 설치 없이 웹에서 실제 UI 체험하기
+          </a>
+        </div>
+        <p class="cta-note">
+          ✓ 회원가입·로그인 불필요 &nbsp;|&nbsp; ✓ 사내 보안 데이터 외부 전송 제로(100% PC 로컬 처리) &nbsp;|&nbsp; ✓ Microsoft 공식 인증 서명 앱
+        </p>
+
+        <div class="hero-shot">
+          <img src="../assets/CsvChart_VisualGuide_KO.png" alt="CsvChart 대용량 CSV 다중 Y축 파형 차트 및 가상화 데이터 테이블 3단계 실행 화면" width="1920" height="1080" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PAIN POINTS -->
+    <section id="why">
+      <div class="container">
+        <div class="sec-kicker">WHY CSVCHART</div>
+        <h2>대용량 CSV 파일을 열 때마다 겪던 3가지 병목을 끝냅니다</h2>
+        <p class="sec-desc">현업 설비·제어·데이터 엔지니어들이 매일 겪는 엑셀 행 제한과 차트 멈춤 문제를 전용 C# 네이티브 파형 엔진으로 해결했습니다.</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">기존 엑셀의 한계</span>
+            <h3>1,048,576행 초과 시 데이터 잘림 &amp; 차트 응답 없음</h3>
+            <p>1초당 100Hz로 하루만 기록해도 864만 행입니다. 엑셀은 104만 행 이후 데이터를 잘라버리고, 10만 행만 꺾은선 그래프로 그려도 수 분간 멈춥니다.</p>
+          </div>
+          <div class="card">
+            <span class="tag">파이썬 스크립트의 번거로움</span>
+            <h3>매번 코딩·패키지 설치·축 설정 반복</h3>
+            <p>단순히 이상 스파이크 시점 하나 확인하려고 Python·Pandas 환경을 띄우고 다중 Y축 코드를 짜는 것은 현장 대응 속도를 늦춥니다.</p>
+          </div>
+          <div class="card">
+            <span class="tag solve">CsvChart의 해답</span>
+            <h3>파일 드래그 즉시 60FPS 파형 + 원본 행 동기화</h3>
+            <p>파일을 끌어다 놓는 순간 다중 해상도 피라미드(LOD) 엔진이 전체 파형을 60FPS로 그리고, 튀는 지점을 클릭하면 수백만 행 중 정확한 원본 줄로 즉시 이동합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 VISUAL FEATURES -->
+    <section id="features">
+      <div class="container">
+        <div class="sec-kicker">CORE ENGINEERING FEATURES</div>
+        <h2>실제 화면으로 보는 CsvChart 핵심 기능</h2>
+        <p class="sec-desc">단순 표 뷰어가 아닙니다. 오실로스코프 수준의 정밀 시계열 탐색과 원본 데이터 검증을 한 화면에 통합했습니다.</p>
+
+        <div class="feature-list">
+          <article class="feature-row">
+            <div>
+              <h3>1. 수백만 행 초고속 로딩 &amp; 차트↔테이블 양방향 즉시 동기화</h3>
+              <p>수백 MB~수 GB 규모의 CSV·TSV·설비 로그를 메모리 폭주 없이 읽어들입니다. 마우스 휠로 밀리초 단위까지 60FPS로 줌인하고, 파형을 클릭하면 하단 가상화 테이블이 해당 행을 즉시 하이라이트합니다.</p>
+              <ul>
+                <li>Min/Max 손실 없는 피라미드(LOD) 렌더링으로 1픽셀짜리 순간 스파이크도 누락 없음</li>
+                <li>타임스탬프·텍스트 즉시 검색 필터 및 선택 구간 클립보드 복사</li>
+                <li>고해상도 보고서용 PNG 차트 이미지 즉시 캡처 저장 (Ctrl+S)</li>
+              </ul>
+            </div>
+            <img src="../assets/csvchart/ko_1_waveform_table.png" alt="수백만 행 대용량 CSV 초고속 파형 시각화 및 가상 데이터 테이블 연동 화면" width="1920" height="1080" loading="lazy" />
+          </article>
+
+          <article class="feature-row">
+            <div>
+              <h3>2. 단위가 다른 다채널 센서 파형 왜곡 없는 Multi-Y &amp; 분할(Split) 뷰</h3>
+              <p>모터 RPM(0~3000), 배관 압력(0~10 bar), 베어링 온도(20~90 °C)를 단일 Y축에 그리면 작은 단위 신호가 바닥에 깔려 보이지 않습니다. CsvChart는 채널별 독립 Y축과 분할 레인을 지원합니다.</p>
+              <ul>
+                <li>Overlay 모드에서 채널 색상과 매칭된 좌·우 다중 Y축(최대 5개 축 동시 표시)</li>
+                <li>채널마다 독립된 가로 트랙으로 쪼개어 보는 Split 뷰 1클릭 전환</li>
+                <li>자주 분석하는 설비 채널 조합을 프리셋(★)으로 저장·호출</li>
+              </ul>
+            </div>
+            <img src="../assets/csvchart/ko_3_split_multiy.png" alt="단위가 다른 다채널 센서 파형을 왜곡 없이 비교하는 다중 Y축 및 분할 뷰" width="1920" height="1080" loading="lazy" />
+          </article>
+
+          <article class="feature-row">
+            <div>
+              <h3>3. 오실로스코프 A–B 듀얼 계측 커서 &amp; 이상 피크 자동 점프</h3>
+              <p>두 시점(A, B)에 수직 커서를 세우면 응답 지연 시간(Δt), 등가 주파수(Hz), 진폭 변화량(Δy), 변화율(기울기), 구간 내 최솟값·최댓값·평균을 실시간 계산합니다.</p>
+              <ul>
+                <li>A–B 구간 시간차(Δt)·주파수(Hz)·진폭(Δy)·평균 즉시 계측</li>
+                <li>임계값 초과 이상 스파이크 지점만 골라 이전/다음으로 점프하는 피크 탐색기 (Ctrl+J)</li>
+                <li>설비 트러블슈팅 및 공정 불량 원인 구간 10초 내 특정</li>
+              </ul>
+            </div>
+            <img src="../assets/csvchart/ko_2_dual_cursor_peak.png" alt="오실로스코프 A-B 듀얼 계측 커서로 응답 지연과 진폭 및 이상 스파이크를 추적하는 화면" width="1920" height="1080" loading="lazy" />
+          </article>
+
+          <article class="feature-row">
+            <div>
+              <h3>4. 여러 날짜 폴더 자동 병합 &amp; 24시간(00:00~24:00) 일별 겹쳐 보기</h3>
+              <p>날짜별 폴더·파일로 쪼개져 저장되는 장비 로그를 일일이 합칠 필요가 없습니다. 폴더 스캔으로 최대 30일치 로그를 연속 파형으로 잇거나, 어제와 오늘의 24시간 패턴을 겹쳐 비교할 수 있습니다.</p>
+              <ul>
+                <li>다중 일자 파일 연속 병합(+ Merge) 및 날짜 경계 자동 정렬</li>
+                <li>Daily(00:00~24:00) 오버레이 탭으로 정상일 vs 불량일 일간 파형 편차 비교</li>
+                <li>분석 요약 통계 및 구간 데이터를 깔끔한 Excel(.xlsx) 리포트로 내보내기</li>
+              </ul>
+            </div>
+            <img src="../assets/csvchart/ko_4_daily_overlay.png" alt="다중 일자 설비 로그 병합 및 24시간 일별 오버레이 비교 화면" width="1920" height="1080" loading="lazy" />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section id="comparison">
+      <div class="container">
+        <div class="sec-kicker">BENCHMARK &amp; COMPARISON</div>
+        <h2>엑셀 · 파이썬 · 일반 CSV 표 뷰어 vs CsvChart 비교</h2>
+        <p class="sec-desc">대용량 시계열 CSV 데이터를 다룰 때 왜 전용 파형 뷰어가 필요한지 한눈에 비교해 보세요.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>비교 항목</th>
+                <th class="hl">CsvChart (전용 파형 분석기)</th>
+                <th>Microsoft Excel</th>
+                <th>일반 CSV 테이블 뷰어</th>
+                <th>Python (Matplotlib)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>104만 행 초과 파일 열기</strong></td>
+                <td class="hl"><span class="yes">✓ 수백만~수천만 행 무제한</span></td>
+                <td><span class="no">✗ 1,048,576행 이후 잘림</span></td>
+                <td>표 열람만 가능</td>
+                <td>코딩 시 가능</td>
+              </tr>
+              <tr>
+                <td><strong>대용량 파형 줌·팬 속도</strong></td>
+                <td class="hl"><span class="yes">✓ 실시간 60FPS (LOD 엔진)</span></td>
+                <td><span class="no">✗ 수만 행부터 차트 멈춤</span></td>
+                <td><span class="no">✗ 차트 기능 없음</span></td>
+                <td>렌더링 느림 (수초 버벅임)</td>
+              </tr>
+              <tr>
+                <td><strong>스파이크(피크) 무손실 보존</strong></td>
+                <td class="hl"><span class="yes">✓ 픽셀당 Min/Max 완벽 보존</span></td>
+                <td>단순 샘플링 시 누락 위험</td>
+                <td><span class="no">✗ 해당 없음</span></td>
+                <td>별도 다운샘플러 구현 필요</td>
+              </tr>
+              <tr>
+                <td><strong>다중 Y축 (Multi-Y) &amp; 분할 뷰</strong></td>
+                <td class="hl"><span class="yes">✓ 클릭 1번으로 최대 5축/분할</span></td>
+                <td>2축까지만 가능 (설정 복잡)</td>
+                <td><span class="no">✗ 미지원</span></td>
+                <td>수십 줄 축 코드 직접 작성</td>
+              </tr>
+              <tr>
+                <td><strong>차트 클릭 ↔ 원본 행 이동</strong></td>
+                <td class="hl"><span class="yes">✓ 0.1초 양방향 자동 스크롤</span></td>
+                <td><span class="no">✗ 수백만 행 추적 불가</span></td>
+                <td><span class="no">✗ 차트 없음</span></td>
+                <td><span class="no">✗ 원본 표 연동 없음</span></td>
+              </tr>
+              <tr>
+                <td><strong>A–B 듀얼 커서 계측 (Δt·Hz·Δy)</strong></td>
+                <td class="hl"><span class="yes">✓ 기본 내장 + 피크 점프</span></td>
+                <td><span class="no">✗ 수동 수식 계산 필요</span></td>
+                <td><span class="no">✗ 미지원</span></td>
+                <td><span class="no">✗ 별도 구현 필요</span></td>
+              </tr>
+              <tr>
+                <td><strong>코딩 / 외부 서버 전송</strong></td>
+                <td class="hl"><span class="yes">✓ 코딩 불필요 · 100% 오프라인</span></td>
+                <td>오프라인</td>
+                <td>앱마다 상이</td>
+                <td>환경 구축 및 스크립트 필수</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE VS PRO -->
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-kicker">TRANSPARENT EDITION GUIDE</div>
+        <h2>월 구독료 없는 평생 무료 코어 &amp; 일회성 Pro 에디션</h2>
+        <p class="sec-desc">단일 대용량 CSV 파일을 열고 파형을 분석하는 모든 핵심 기능은 기간 제한 없이 무료입니다.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge green">평생 무료 (Free Edition)</span>
+            <h3 style="margin-top:12px;font-size:1.3rem;">무료 코어 뷰어 — ₩0</h3>
+            <ul class="plan-list">
+              <li>단일 대용량 CSV · TSV · LOG 파일 행 제한 없이 무제한 열기</li>
+              <li>60FPS 파형 확대·축소·패닝 및 다중 Y축(Multi-Y) Overlay 뷰</li>
+              <li>채널별 독립 트랙 Split(분할) 뷰 전환</li>
+              <li>차트 클릭 ↔ 하단 가상 데이터 테이블 양방향 동기화·검색·복사</li>
+              <li>고해상도 PNG 파형 차트 이미지 저장 (Ctrl+S) · 개인/업무용 무료</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color: rgba(6,182,212,0.5);">
+            <span class="badge">14일 전체 기능 무료 체험 포함</span>
+            <h3 style="margin-top:12px;font-size:1.3rem;">Pro 평생 라이선스 (구독 없음)</h3>
+            <ul class="plan-list">
+              <li>다중 일자/다중 파일 연속 병합 (+ Merge) 및 폴더 자동 스캔</li>
+              <li>Daily (00:00~24:00) 24시간 일별 파형 오버레이 비교 탭</li>
+              <li>오실로스코프 A–B 듀얼 계측 커서 (Δt, Hz, Δy, 기울기, 구간 통계)</li>
+              <li>임계값 초과 이상 스파이크 피크 점퍼 (Ctrl+J) &amp; 채널 프리셋 저장</li>
+              <li>분석 요약 및 선택 구간 Excel (.xlsx) 정밀 리포트 내보내기</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-kicker">FREQUENTLY ASKED QUESTIONS</div>
+        <h2>자주 묻는 질문 (FAQ)</h2>
+        <p class="sec-desc">도입 전 자주 문의하시는 대용량 처리 성능과 사내 보안 관련 답변입니다.</p>
+
+        <div class="faq-list">
+          <details open>
+            <summary>엑셀 104만 행(1,048,576행)을 초과하는 대용량 CSV 파일도 잘리지 않고 열리나요?</summary>
+            <p>네. Microsoft Excel은 시트당 1,048,576행 제한이 있고 수십만 행만 차트로 그려도 멈춤 현상이 발생하지만, CsvChart는 스트리밍 파서와 다중 해상도 Min/Max 피라미드(LOD) 엔진을 사용하여 수백만~수천만 행 규모의 대용량 CSV·TSV·LOG 파일도 누락 없이 몇 초 만에 로드하고 60FPS로 부드럽게 확대·축소합니다.</p>
+          </details>
+          <details>
+            <summary>온도(°C), 압력(bar), 모터 회전수(RPM)처럼 단위와 스케일이 다른 채널을 한 그래프에 볼 수 있나요?</summary>
+            <p>네. Overlay(겹침) 모드에서 채널별 색상과 일치하는 다중 Y축(Multi-Y Axis, 좌·우 최대 5개 동시 스케일 표시)을 지원하며, 채널을 개별 레인으로 분리해 보는 Split(분할) 뷰도 클릭 한 번으로 전환할 수 있어 미세한 신호 변화가 큰 숫자 채널에 묻히지 않습니다.</p>
+          </details>
+          <details>
+            <summary>사내 보안이 중요한 반도체·배터리·설비 로그인데 외부 서버로 데이터가 전송되나요?</summary>
+            <p>전혀 전송되지 않습니다. CsvChart는 모든 CSV·TSV·LOG 파일을 사용자 PC 로컬 메모리와 디스크에서만 100% 오프라인으로 분석하며, 클라우드 업로드나 외부 데이터 수집을 일절 수행하지 않습니다. 폐쇄망·보안 PC 환경에서도 안심하고 사용할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>그래프에서 비정상적으로 튄 스파이크(피크)가 원본 CSV 몇 번째 줄인지 바로 찾을 수 있나요?</summary>
+            <p>차트 위 파형 지점을 클릭하면 하단 가상 데이터 테이블이 수백만 행 중 해당 타임스탬프 행으로 0.1초 만에 자동 스크롤되어 정확한 원본 값을 보여줍니다. 또한 임계값 초과 스파이크를 순차 탐색하는 피크 이벤트 점퍼(Ctrl+J) 기능도 제공합니다.</p>
+          </details>
+          <details>
+            <summary>무료 버전으로 회사 업무에 사용해도 되나요?</summary>
+            <p>네, 무료 에디션은 개인 및 기업·연구소 실무 환경 모두에서 기간 제한 없이 무료로 사용할 수 있습니다. 단일 대용량 파일 열람, 다중 Y축 및 분할 차트, 데이터 테이블 동기화, PNG 캡처가 모두 기본 무료에 포함됩니다.</p>
+          </details>
+        </div>
+
+        <div style="margin-top:44px;text-align:center;padding:36px 24px;border-radius:20px;background:linear-gradient(135deg,rgba(6,182,212,0.14),rgba(37,99,235,0.14));border:1px solid rgba(6,182,212,0.35);">
+          <h2 style="margin-bottom:10px;">지금 바로 대용량 CSV 파일을 1초 만에 열어보세요</h2>
+          <p style="color:#cbd5e1;margin-bottom:22px;font-size:0.96rem;">별도 런타임 설치 없이 Microsoft Store에서 원클릭으로 안전하게 설치됩니다.</p>
+          <a href="https://apps.microsoft.com/detail/9NMLL3PZ6PW8" data-store-id="9NMLL3PZ6PW8" class="btn-primary">
+            ⊞ Microsoft Store에서 CsvChart 무료 받기
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 FlowSuiteYJC (yjc-web). All rights reserved.</div>
+      <div class="footer-links">
+        <a href="../">FlowSuite 11대 유틸리티 홈</a>
+        <a href="../en/csvchart/" hreflang="en">English Page</a>
+        <a href="../privacy-csvchart.html">개인정보처리방침</a>
+        <a href="../eula.html">이용약관(EULA)</a>
+        <a href="https://blog.naver.com/nds-macro" target="_blank" rel="noopener noreferrer">공식 네이버 블로그</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Windows 환경에서 클릭 시 웹 중간 페이지 이탈 없이 Microsoft Store 앱을 즉시 실행
+    document.querySelectorAll('a[data-store-id]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var id = link.getAttribute('data-store-id');
+        var isWin = /Windows/i.test(navigator.userAgent || '');
+        if (typeof gtag === 'function') {
+          gtag('event', 'store_cta_click', { app_name: 'CsvChart', lang: 'ko', is_windows: isWin });
+        }
+        if (isWin && id && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+          e.preventDefault();
+          window.location.href = 'ms-windows-store://pdp/?productid=' + id;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
