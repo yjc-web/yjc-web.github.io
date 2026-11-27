@@ -12,7 +12,7 @@
   <!-- CsvChart Dedicated SEO Landing Pages (KO & EN with bidirectional hreflang) -->
   <url>
     <loc>https://yjc-web.github.io/csvchart/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yjc-web.github.io/csvchart/" />
@@ -21,7 +21,7 @@
   </url>
   <url>
     <loc>https://yjc-web.github.io/en/csvchart/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yjc-web.github.io/en/csvchart/" />
