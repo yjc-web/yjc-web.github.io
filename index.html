@@ -2925,7 +2925,7 @@
               </h4>
               <span class="text-[10px] font-mono text-cyan-700 px-2 py-0.5 rounded bg-cyan-50 border border-cyan-200 font-bold">LIVE</span>
             </div>
-            <div id="recentCommentsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+            <div id="recentCommentsList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
               <!-- Dynamically populated -->
             </div>
           </div>
@@ -4068,6 +4068,23 @@
         else if (rawCat.includes('문의') || rawCat.includes('Inquiry')) badgeColor = 'text-amber-700 bg-amber-50 border-amber-200';
 
         const timeStr = item.time || formatTime(item.timestamp);
+        const replyText = (currentLang === 'en' && item.devReplyEn) ? item.devReplyEn : (item.devReply || '');
+        const replyTimeStr = item.devReplyAt ? formatTime(item.devReplyAt) : '';
+        const devBadgeTitle = currentLang === 'en' ? 'FlowSuite Developer · Official Reply' : 'FlowSuite 개발자 · 공식 답변';
+        const replyHtml = replyText ? `
+          <div class="mt-2.5 pt-2.5 border-t border-slate-200/80">
+            <div class="p-2.5 rounded-lg bg-blue-50/80 border border-blue-200/90">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-blue-700">
+                  <i class="fa-solid fa-circle-check text-blue-600 text-[10px]"></i>
+                  <span>${escapeHtml(devBadgeTitle)}</span>
+                </span>
+                ${replyTimeStr ? `<span class="text-[9.5px] text-blue-500/80 font-mono">${escapeHtml(replyTimeStr)}</span>` : ''}
+              </div>
+              <p class="text-slate-700 text-[11.5px] leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(replyText)}</p>
+            </div>
+          </div>
+        ` : '';
 
         div.innerHTML = `
           <div class="flex items-center justify-between mb-1.5">
@@ -4078,6 +4095,7 @@
             <span class="text-[10px] text-slate-400 font-mono">${escapeHtml(timeStr)}</span>
           </div>
           <p class="text-slate-700 text-xs leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.message || '')}</p>
+          ${replyHtml}
         `;
         listEl.appendChild(div);
       });
@@ -4103,6 +4121,15 @@
         const statusEl = document.getElementById('fbStatus');
 
         if (!nickname || !message) return;
+
+        // 1-b. Prevent impersonation of official developer/admin names
+        const reservedNickPattern = /(flowsuite|admin|관리자|운영자|개발자|developer|official|공식팀)/i;
+        if (reservedNickPattern.test(nickname)) {
+          alert(currentLang === 'en'
+            ? 'Reserved official/admin nicknames cannot be used.'
+            : '공식 운영진/개발자 사칭 방지를 위해 사용할 수 없는 닉네임입니다.');
+          return;
+        }
 
         // 2. Rate Limit (15 seconds between posts)
         const lastPost = localStorage.getItem('flowsuite_last_post_time');
