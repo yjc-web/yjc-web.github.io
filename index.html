@@ -288,15 +288,27 @@
       border-color: transparent !important;
       box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.38);
     }
-    #suiteShowcaseList > [id], #interactiveDesktopStage, #suite, #feedback {
-      scroll-margin-top: 5rem;
+    .bento-card.spotlight-active {
+      background: linear-gradient(180deg, rgba(239, 246, 255, 0.72) 0%, #FFFFFF 100%) !important;
+      border-color: #3B82F6 !important;
+      box-shadow: 0 0 0 2px #2563EB, 0 12px 28px -8px rgba(37, 99, 235, 0.22) !important;
+    }
+    #suiteShowcaseList > [id], #suiteSpotlightAnchor, #interactiveDesktopStage, #suite, #feedback {
+      scroll-margin-top: 7.5rem;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
   <meta name="google-site-verification" content="zhvxdwF1Mwy_1uG9uOjVuVBs7J2NJv1tMQWLR7837_w" />
   <meta name="google-site-verification" content="ZKmkbgf-CA1Pj3EO07J3szrG0tViBL7j4htpIUihq14" />
 </head>
 
-<body class="dot-grid min-h-screen flex flex-col selection:bg-sky-500 selection:text-white bg-slate-50 text-slate-900 overflow-x-hidden relative w-full">
+<body class="dot-grid min-h-screen flex flex-col selection:bg-sky-500 selection:text-white bg-slate-50 text-slate-900 overflow-x-hidden relative w-full pt-[92px] sm:pt-[96px]">
 
   <!-- Ambient Light -->
   <div class="absolute inset-x-0 top-0 overflow-hidden h-[700px] pointer-events-none z-0">
@@ -322,7 +334,7 @@
   </aside>
 
   <!-- ================= HEADER / NAVIGATION ================= -->
-  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-2xl shadow-sm">
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/85 bg-white/95 backdrop-blur-2xl shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
       
       <!-- Brand Logo -->
@@ -331,7 +343,7 @@
           <div class="absolute -inset-1 bg-gradient-to-r from-sky-400 to-indigo-400 rounded-2xl blur-sm opacity-30 group-hover:opacity-70 transition-opacity"></div>
           <img src="assets/AppIcon_150x150.png" alt="FlowSuite Logo" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-md border border-slate-200 object-contain bg-white" />
         </div>
-        <div class="flex flex-col">
+        <div class="flex flex-col leading-tight">
           <div class="flex items-center gap-1.5 sm:gap-2">
             <span class="font-black text-base sm:text-lg tracking-tight text-slate-900 group-hover:text-sky-600 transition-colors">FlowSuite</span>
             <span class="text-[9px] sm:text-[10px] font-mono font-bold px-1 sm:px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 border border-sky-200">SUITE</span>
@@ -539,8 +551,58 @@
       </div>
     </div>
 
+    <!-- Row 2: Ultra-Slim 11-App Quick Selector Ribbon -->
+    <div id="headerQuickAppBar" class="border-t border-slate-200/70 bg-slate-50/90 py-1.5 px-3 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 w-max mx-auto">
+        <button type="button" data-header-app="overlaypic" onclick="navigateToAppCard('overlaypic')" aria-current="true" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-bold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm">
+          <img src="assets/OverlayPic_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>OverlayPic</span>
+        </button>
+        <button type="button" data-header-app="autoflow" onclick="navigateToAppCard('autoflow')" aria-current="false" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90">
+          <img src="assets/StoreLogo_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>AutoFlow RPA</span>
+        </button>
+        <button type="button" data-header-app="mouseflow" onclick="navigateToAppCard('mouseflow')" aria-current="false" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90">
+          <img src="assets/MouseFlowAI_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>MouseFlow AI</span>
+        </button>
+        <button type="button" data-header-app="excelcompare" onclick="navigateToAppCard('excelcompare')" aria-current="false" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90">
+          <img src="assets/ExcelCompare_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>ExcelCompare</span>
+        </button>
+        <button type="button" data-header-app="queueclip" onclick="navigateToAppCard('queueclip')" aria-current="false" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90">
+          <img src="assets/QueueClip_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>QueueClip</span>
+        </button>
+        <button type="button" data-header-app="filehub" onclick="navigateToAppCard('filehub')" aria-current="false" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90">
+          <img src="assets/FileHubAI_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>FileHub AI</span>
+        </button>
+        <button type="button" data-header-app="radialdrop" onclick="navigateToAppCard('radialdrop')" aria-current="false" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90">
+          <img src="assets/RadialDrop_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>RadialDrop</span>
+        </button>
+        <button type="button" data-header-app="quickpath" onclick="navigateToAppCard('quickpath')" aria-current="false" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90">
+          <img src="assets/QuickPath_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>QuickPath</span>
+        </button>
+        <button type="button" data-header-app="workspacesnap" onclick="navigateToAppCard('workspacesnap')" aria-current="false" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90">
+          <img src="assets/WorkspaceSnap_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>WorkspaceSnap</span>
+        </button>
+        <button type="button" data-header-app="csvchart" onclick="navigateToAppCard('csvchart')" aria-current="false" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90">
+          <img src="assets/CsvChart_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>CsvChart</span>
+        </button>
+        <button type="button" data-header-app="notecompx" onclick="navigateToAppCard('notecompx')" aria-current="false" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90">
+          <img src="assets/NoteCompx_150x150.png" alt="" class="w-4 h-4 rounded object-contain bg-white p-0.5 shrink-0" />
+          <span>NoteCompx</span>
+        </button>
+      </div>
+    </div>
+
     <!-- Mobile Collapsible Drawer (#mobileMenu) -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200/90 bg-white/[0.98] backdrop-blur-xl px-4 py-4 shadow-xl max-h-[82vh] overflow-y-auto">
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200/90 bg-white/[0.98] backdrop-blur-xl px-4 py-4 shadow-xl max-h-[78vh] overflow-y-auto">
       <!-- Quick Section Links -->
       <div class="grid grid-cols-3 gap-2 mb-3">
         <a href="#interactiveDesktopStage" onclick="closeMobileMenu()" class="px-2.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 font-bold text-xs flex items-center justify-center gap-1.5">
@@ -624,7 +686,7 @@
   </header>
 
   <!-- ================= HERO SECTION ================= -->
-  <section class="relative pt-14 sm:pt-20 pb-16 overflow-hidden">
+  <section class="relative pt-8 sm:pt-12 pb-10 sm:pb-12 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
       
       <!-- Pill Badge -->
@@ -702,7 +764,7 @@
 
 
       <!-- ================= INTERACTIVE WINDOWS 11 DESKTOP STAGE (1:1 REAL APP UI SIMULATOR) ================= -->
-      <div id="interactiveDesktopStage" class="max-w-6xl mx-auto mt-2 mb-12 text-left">
+      <div id="interactiveDesktopStage" class="max-w-6xl mx-auto mt-2 mb-2 text-left">
         <!-- Stage Top Header & 11-App Switcher Dock -->
         <div class="rounded-t-3xl bg-slate-900 border border-b-0 border-slate-700/90 p-3 sm:p-4 shadow-2xl">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
@@ -1845,187 +1907,21 @@
         </div>
       </div>
 
-      <!-- Purpose-Based Category Filter Bar (Quick Strip) -->
-      <div class="max-w-7xl mx-auto mb-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" id="quickStripFilterBar">
-        <button type="button" onclick="filterSuiteCategory('all')" data-suite-tab="all" class="suite-cat-tab active px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs font-extrabold text-slate-700 hover:border-sky-300 hover:text-sky-700 shadow-sm">
-          <span data-i18n="suite_tab_all">전체 (11)</span>
-        </button>
-        <button type="button" onclick="filterSuiteCategory('file_win')" data-suite-tab="file_win" class="suite-cat-tab px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs font-bold text-slate-700 hover:border-sky-300 hover:text-sky-700 shadow-sm">
-          <span data-i18n="suite_tab_file_win">📁 파일·창 정리 (4)</span>
-        </button>
-        <button type="button" onclick="filterSuiteCategory('data_analytics')" data-suite-tab="data_analytics" class="suite-cat-tab px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs font-bold text-slate-700 hover:border-sky-300 hover:text-sky-700 shadow-sm">
-          <span data-i18n="suite_tab_data">📊 엑셀·CSV 분석 (2)</span>
-        </button>
-        <button type="button" onclick="filterSuiteCategory('automation')" data-suite-tab="automation" class="suite-cat-tab px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs font-bold text-slate-700 hover:border-sky-300 hover:text-sky-700 shadow-sm">
-          <span data-i18n="suite_tab_auto">⚡ 자동화·마우스 (2)</span>
-        </button>
-        <button type="button" onclick="filterSuiteCategory('pin_memo')" data-suite-tab="pin_memo" class="suite-cat-tab px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs font-bold text-slate-700 hover:border-sky-300 hover:text-sky-700 shadow-sm">
-          <span data-i18n="suite_tab_pin">📌 화면핀·메모·복붙 (3)</span>
-        </button>
-      </div>
-
-      <!-- 12-Card Symmetrical (6x2) Product Quick Cards Strip -->
-      <div id="quickCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 max-w-7xl mx-auto mb-8 text-left">
-        <!-- 1. OverlayPic Card -->
-        <a href="#overlaypic" onclick="event.preventDefault(); navigateToAppCard('overlaypic')" data-suite-cat="pin_memo" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-amber-50 flex items-center justify-center p-1 border border-amber-200">
-              <img src="assets/OverlayPic_150x150.png" alt="OverlayPic" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-amber-600 transition-colors">OverlayPic</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_overlaypic">시안·참고문서를 화면 최상단에 투명하게 띄워두고 작업</p>
-        </a>
-
-        <!-- 2. AutoFlow RPA Card -->
-        <a href="#autoflow" onclick="event.preventDefault(); navigateToAppCard('autoflow')" data-suite-cat="automation" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-sky-50 flex items-center justify-center p-1 border border-sky-200">
-              <img src="assets/StoreLogo_150x150.png" alt="AutoFlow RPA" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-sky-600 transition-colors">AutoFlow RPA</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_imageflow">선만 연결하는 노코드 화면 매크로 &amp; 반복 업무 자동화</p>
-        </a>
-
-        <!-- 3. MouseFlow AI Card -->
-        <a href="#mouseflow" onclick="event.preventDefault(); navigateToAppCard('mouseflow')" data-suite-cat="automation" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-violet-50 flex items-center justify-center p-1 border border-violet-200">
-              <img src="assets/MouseFlowAI_150x150.png" alt="MouseFlow AI" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-violet-600 transition-colors">MouseFlow AI</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_mouseflow">마우스 우클릭 제스처로 윈도우 창 닫기·최소화 광속 제어</p>
-        </a>
-
-        <!-- 4. ExcelCompare Card -->
-        <a href="#excelcompare" onclick="event.preventDefault(); navigateToAppCard('excelcompare')" data-suite-cat="data_analytics" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-emerald-50 flex items-center justify-center p-1 border border-emerald-200">
-              <img src="assets/ExcelCompare_150x150.png" alt="ExcelCompare" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-emerald-600 transition-colors">ExcelCompare</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_excelcompare">10만 행도 0.1초 만에! 실시간 양면 비교 &amp; 원본 셀 이동</p>
-        </a>
-
-        <!-- 5. QueueClip Card -->
-        <a href="#queueclip" onclick="event.preventDefault(); navigateToAppCard('queueclip')" data-suite-cat="pin_memo" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-blue-50 flex items-center justify-center p-1 border border-blue-200">
-              <img src="assets/QueueClip_150x150.png" alt="QueueClip" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-blue-600 transition-colors">QueueClip</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_queueclip">복사한 순서대로 착착! 큐(FIFO)&amp;스택 터보 연속 붙여넣기</p>
-        </a>
-
-        <!-- 6. FileHub AI Card -->
-        <a href="#filehub" onclick="event.preventDefault(); navigateToAppCard('filehub')" data-suite-cat="file_win" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-indigo-50 flex items-center justify-center p-1 border border-indigo-200">
-              <img src="assets/FileHubAI_150x150.png" alt="FileHub AI" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-indigo-600 transition-colors">FileHub AI</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_filehub">다운로드 폴더 지옥 탈출! 0.1초 감시 &amp; 확장자·규칙 AI 자동 분류</p>
-        </a>
-
-        <!-- 7. RadialDrop Card -->
-        <a href="#radialdrop" onclick="event.preventDefault(); navigateToAppCard('radialdrop')" data-suite-cat="file_win" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-blue-50 flex items-center justify-center p-1 border border-blue-200">
-              <img src="assets/RadialDrop_150x150.png" alt="RadialDrop" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-blue-600 transition-colors">RadialDrop</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_radialdrop">360° 방사형 휠 &amp; 3슬롯 스마트 선반으로 초고속 파일 드래그 수납</p>
-        </a>
-
-        <!-- 8. QuickPath Card -->
-        <a href="#quickpath" onclick="event.preventDefault(); navigateToAppCard('quickpath')" data-suite-cat="file_win" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-amber-50 flex items-center justify-center p-1 border border-amber-200">
-              <img src="assets/QuickPath_150x150.png" alt="QuickPath" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-amber-600 transition-colors">QuickPath</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_quickpath">단축키(Ctrl+G)로 열기/저장 파일 대화상자를 작업 폴더로 0.1초 순간이동</p>
-        </a>
-
-        <!-- 9. WorkspaceSnap Card -->
-        <a href="#workspacesnap" onclick="event.preventDefault(); navigateToAppCard('workspacesnap')" data-suite-cat="file_win" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-blue-50 flex items-center justify-center p-1 border border-blue-200">
-              <img src="assets/WorkspaceSnap_150x150.png" alt="WorkspaceSnap" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_workspacesnap">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-blue-600 transition-colors">WorkspaceSnap</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_workspacesnap">듀얼 모니터 2D 미니맵 &amp; 브라우저 멀티탭·탐색기 창 배치 0.1초 스냅 복원</p>
-        </a>
-
-        <!-- 10. CsvChart Card -->
-        <a href="#csvchart" onclick="event.preventDefault(); navigateToAppCard('csvchart')" data-suite-cat="data_analytics" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-cyan-50 flex items-center justify-center p-1 border border-cyan-200">
-              <img src="assets/CsvChart_150x150.png" alt="CsvChart" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_csvchart">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-cyan-600 transition-colors">CsvChart</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_csvchart">수백만 행 대용량 CSV 시계열 파형 차트 &amp; A–B 피크 계측 뷰어</p>
-        </a>
-
-        <!-- 11. NoteCompx Card -->
-        <a href="#notecompx" onclick="event.preventDefault(); navigateToAppCard('notecompx')" data-suite-cat="pin_memo" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-indigo-50 flex items-center justify-center p-1 border border-indigo-200">
-              <img src="assets/NoteCompx_150x150.png" alt="NoteCompx" class="w-full h-full object-contain rounded-lg" />
-            </div>
-            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_notecompx">FREE</span></span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-indigo-600 transition-colors">NoteCompx</h3>
-          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_notecompx">상단 도킹 1줄 미니바 메모장 &amp; 화면공유 투명 스텔스 프롬프터</p>
-        </a>
-
-        <!-- 12. Official Microsoft Store Publisher Collection Card (6x2 Symmetry) -->
-        <a href="https://apps.microsoft.com/search/publisher?name=FlowSuiteYJC&hl=ko-KR&gl=KR" target="_blank" rel="noopener noreferrer" data-suite-cat="store_cta" class="bento-card rounded-2xl p-3.5 sm:p-5 group transition-all bg-gradient-to-br from-sky-50/90 via-white to-indigo-50/90 border-sky-200/90 hover:border-sky-400">
-          <div class="flex items-center justify-between gap-1 mb-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-blue-50 flex items-center justify-center border border-blue-200 group-hover:scale-105 transition-transform">
-              <i class="fa-brands fa-microsoft text-blue-600 text-base sm:text-lg"></i>
-            </div>
-            <span class="text-[10px] font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200 shrink-0">OFFICIAL</span>
-          </div>
-          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-blue-600 transition-colors" data-i18n="strip_store_cta_title">MS Store 전체 컬렉션</h3>
-          <p class="text-[11px] sm:text-xs text-blue-600/90 font-semibold mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_store_cta_desc">공식 스토어에서 한눈에 보기 →</p>
-        </a>
-      </div>
-
     </div>
   </section>
 
-  <!-- ================= SUITE PRODUCT SHOWCASE ================= -->
-  <section id="suite" class="py-20 relative border-t border-slate-200 bg-slate-50 overflow-hidden">
+  <!-- ================= SUITE PRODUCT SHOWCASE (UNIFIED BENTO SELECTOR + SINGLE SPOTLIGHT) ================= -->
+  <section id="suite" class="py-12 sm:py-16 relative border-t border-slate-200 bg-slate-50 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="text-center max-w-3xl mx-auto mb-7">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest text-cyan-700 bg-cyan-50 border border-cyan-200" data-i18n="suite_badge">Product Lineup</span>
         <h2 class="text-3xl sm:text-5xl font-black text-slate-900 mt-3" data-i18n="suite_title">FlowSuite 11대 핵심 유틸리티 라인업</h2>
-        <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed" data-i18n="suite_desc">각각의 도구는 독립적으로도 강력하며, 함께 사용할 때 상상 이상의 업무 시너지를 발휘합니다.</p>
+        <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed" data-i18n="suite_desc">원하는 앱 카드를 클릭하면 바로 아래 상세 스포트라이트에서 3단계 비주얼 가이드·시연 영상·무료 다운로드를 한눈에 확인할 수 있습니다.</p>
       </div>
 
-      <!-- Synced Category Filter Bar inside #suite -->
-      <div class="max-w-5xl mx-auto mb-10 flex flex-col items-center gap-3">
+      <!-- Single Purpose-Based Category Filter Bar -->
+      <div class="max-w-5xl mx-auto mb-6 flex flex-col items-center gap-3">
         <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
           <button type="button" onclick="filterSuiteCategory('all')" data-suite-tab="all" class="suite-cat-tab active px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs font-extrabold text-slate-700 hover:border-sky-300 hover:text-sky-700 shadow-sm">
             <span data-i18n="suite_tab_all">전체 (11)</span>
@@ -2051,8 +1947,187 @@
         </div>
       </div>
 
-      <!-- Showcase Cards Wrapper (Flex gap-12 ensures clean spacing even when filtered) -->
-      <div id="suiteShowcaseList" class="flex flex-col gap-12">
+      <!-- 12-Card Compact Bento Selector Grid (6x2 Symmetry) -->
+      <div id="quickCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 max-w-7xl mx-auto mb-6 text-left">
+        <!-- 1. OverlayPic Card -->
+        <a href="#overlaypic" onclick="selectSpotlightApp('overlaypic', false, event)" data-bento-app="overlaypic" data-suite-cat="pin_memo" aria-current="true" class="bento-card spotlight-active relative rounded-2xl p-3.5 sm:p-4 group transition-all ring-2 ring-blue-600 border-blue-500 bg-blue-50/40 shadow-md">
+          <span data-bento-indicator class="inline-flex items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-amber-50 flex items-center justify-center p-1 border border-amber-200">
+              <img src="assets/OverlayPic_150x150.png" alt="OverlayPic" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-amber-600 transition-colors">OverlayPic</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_overlaypic">시안·참고문서를 화면 최상단에 투명하게 띄워두고 작업</p>
+        </a>
+
+        <!-- 2. AutoFlow RPA Card -->
+        <a href="#autoflow" onclick="selectSpotlightApp('autoflow', false, event)" data-bento-app="autoflow" data-suite-cat="automation" aria-current="false" class="bento-card relative rounded-2xl p-3.5 sm:p-4 group transition-all">
+          <span data-bento-indicator class="hidden items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-sky-50 flex items-center justify-center p-1 border border-sky-200">
+              <img src="assets/StoreLogo_150x150.png" alt="AutoFlow RPA" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-sky-600 transition-colors">AutoFlow RPA</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_imageflow">선만 연결하는 노코드 화면 매크로 &amp; 반복 업무 자동화</p>
+        </a>
+
+        <!-- 3. MouseFlow AI Card -->
+        <a href="#mouseflow" onclick="selectSpotlightApp('mouseflow', false, event)" data-bento-app="mouseflow" data-suite-cat="automation" aria-current="false" class="bento-card relative rounded-2xl p-3.5 sm:p-4 group transition-all">
+          <span data-bento-indicator class="hidden items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-violet-50 flex items-center justify-center p-1 border border-violet-200">
+              <img src="assets/MouseFlowAI_150x150.png" alt="MouseFlow AI" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-violet-600 transition-colors">MouseFlow AI</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_mouseflow">마우스 우클릭 제스처로 윈도우 창 닫기·최소화 광속 제어</p>
+        </a>
+
+        <!-- 4. ExcelCompare Card -->
+        <a href="#excelcompare" onclick="selectSpotlightApp('excelcompare', false, event)" data-bento-app="excelcompare" data-suite-cat="data_analytics" aria-current="false" class="bento-card relative rounded-2xl p-3.5 sm:p-4 group transition-all">
+          <span data-bento-indicator class="hidden items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-emerald-50 flex items-center justify-center p-1 border border-emerald-200">
+              <img src="assets/ExcelCompare_150x150.png" alt="ExcelCompare" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-emerald-600 transition-colors">ExcelCompare</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_excelcompare">10만 행도 0.1초 만에! 실시간 양면 비교 &amp; 원본 셀 이동</p>
+        </a>
+
+        <!-- 5. QueueClip Card -->
+        <a href="#queueclip" onclick="selectSpotlightApp('queueclip', false, event)" data-bento-app="queueclip" data-suite-cat="pin_memo" aria-current="false" class="bento-card relative rounded-2xl p-3.5 sm:p-4 group transition-all">
+          <span data-bento-indicator class="hidden items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-blue-50 flex items-center justify-center p-1 border border-blue-200">
+              <img src="assets/QueueClip_150x150.png" alt="QueueClip" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-blue-600 transition-colors">QueueClip</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_queueclip">복사한 순서대로 착착! 큐(FIFO)&amp;스택 터보 연속 붙여넣기</p>
+        </a>
+
+        <!-- 6. FileHub AI Card -->
+        <a href="#filehub" onclick="selectSpotlightApp('filehub', false, event)" data-bento-app="filehub" data-suite-cat="file_win" aria-current="false" class="bento-card relative rounded-2xl p-3.5 sm:p-4 group transition-all">
+          <span data-bento-indicator class="hidden items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-indigo-50 flex items-center justify-center p-1 border border-indigo-200">
+              <img src="assets/FileHubAI_150x150.png" alt="FileHub AI" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-indigo-600 transition-colors">FileHub AI</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_filehub">다운로드 폴더 지옥 탈출! 0.1초 감시 &amp; 확장자·규칙 AI 자동 분류</p>
+        </a>
+
+        <!-- 7. RadialDrop Card -->
+        <a href="#radialdrop" onclick="selectSpotlightApp('radialdrop', false, event)" data-bento-app="radialdrop" data-suite-cat="file_win" aria-current="false" class="bento-card relative rounded-2xl p-3.5 sm:p-4 group transition-all">
+          <span data-bento-indicator class="hidden items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-blue-50 flex items-center justify-center p-1 border border-blue-200">
+              <img src="assets/RadialDrop_150x150.png" alt="RadialDrop" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-blue-600 transition-colors">RadialDrop</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_radialdrop">360° 방사형 휠 &amp; 3슬롯 스마트 선반으로 초고속 파일 드래그 수납</p>
+        </a>
+
+        <!-- 8. QuickPath Card -->
+        <a href="#quickpath" onclick="selectSpotlightApp('quickpath', false, event)" data-bento-app="quickpath" data-suite-cat="file_win" aria-current="false" class="bento-card relative rounded-2xl p-3.5 sm:p-4 group transition-all">
+          <span data-bento-indicator class="hidden items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-amber-50 flex items-center justify-center p-1 border border-amber-200">
+              <img src="assets/QuickPath_150x150.png" alt="QuickPath" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_free">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-amber-600 transition-colors">QuickPath</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_quickpath">단축키(Ctrl+G)로 열기/저장 파일 대화상자를 작업 폴더로 0.1초 순간이동</p>
+        </a>
+
+        <!-- 9. WorkspaceSnap Card -->
+        <a href="#workspacesnap" onclick="selectSpotlightApp('workspacesnap', false, event)" data-bento-app="workspacesnap" data-suite-cat="file_win" aria-current="false" class="bento-card relative rounded-2xl p-3.5 sm:p-4 group transition-all">
+          <span data-bento-indicator class="hidden items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-blue-50 flex items-center justify-center p-1 border border-blue-200">
+              <img src="assets/WorkspaceSnap_150x150.png" alt="WorkspaceSnap" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_workspacesnap">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-blue-600 transition-colors">WorkspaceSnap</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_workspacesnap">듀얼 모니터 2D 미니맵 &amp; 브라우저 멀티탭·탐색기 창 배치 0.1초 스냅 복원</p>
+        </a>
+
+        <!-- 10. CsvChart Card -->
+        <a href="#csvchart" onclick="selectSpotlightApp('csvchart', false, event)" data-bento-app="csvchart" data-suite-cat="data_analytics" aria-current="false" class="bento-card relative rounded-2xl p-3.5 sm:p-4 group transition-all">
+          <span data-bento-indicator class="hidden items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-cyan-50 flex items-center justify-center p-1 border border-cyan-200">
+              <img src="assets/CsvChart_150x150.png" alt="CsvChart" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_csvchart">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-cyan-600 transition-colors">CsvChart</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_csvchart">수백만 행 대용량 CSV 시계열 파형 차트 &amp; A–B 피크 계측 뷰어</p>
+        </a>
+
+        <!-- 11. NoteCompx Card -->
+        <a href="#notecompx" onclick="selectSpotlightApp('notecompx', false, event)" data-bento-app="notecompx" data-suite-cat="pin_memo" aria-current="false" class="bento-card relative rounded-2xl p-3.5 sm:p-4 group transition-all">
+          <span data-bento-indicator class="hidden items-center gap-1 absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-blue-600 text-white font-mono text-[9.5px] font-extrabold shadow-sm" data-i18n="bento_active_badge">열림 ▼</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden bg-indigo-50 flex items-center justify-center p-1 border border-indigo-200">
+              <img src="assets/NoteCompx_150x150.png" alt="NoteCompx" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span data-i18n="strip_tag_notecompx">FREE</span></span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-indigo-600 transition-colors">NoteCompx</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_notecompx">상단 도킹 1줄 미니바 메모장 &amp; 화면공유 투명 스텔스 프롬프터</p>
+        </a>
+
+        <!-- 12. Official Microsoft Store Publisher Collection Card (6x2 Symmetry) -->
+        <a href="https://apps.microsoft.com/search/publisher?name=FlowSuiteYJC&hl=ko-KR&gl=KR" target="_blank" rel="noopener noreferrer" data-suite-cat="store_cta" class="bento-card rounded-2xl p-3.5 sm:p-4 group transition-all bg-gradient-to-br from-sky-50/90 via-white to-indigo-50/90 border-sky-200/90 hover:border-sky-400">
+          <div class="flex items-center justify-between gap-1 mb-2.5">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-blue-50 flex items-center justify-center border border-blue-200 group-hover:scale-105 transition-transform">
+              <i class="fa-brands fa-microsoft text-blue-600 text-base sm:text-lg"></i>
+            </div>
+            <span class="text-[10px] font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200 shrink-0">OFFICIAL</span>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base group-hover:text-blue-600 transition-colors" data-i18n="strip_store_cta_title">MS Store 전체 컬렉션</h3>
+          <p class="text-[11px] sm:text-xs text-blue-600/90 font-semibold mt-1 line-clamp-2 leading-relaxed" data-i18n="strip_store_cta_desc">공식 스토어에서 한눈에 보기 →</p>
+        </a>
+      </div>
+
+      <!-- Legacy Deep-Link Anchor Spans (Zero-Height, Always Visible) -->
+      <span id="imageflow" class="block h-0 overflow-hidden" aria-hidden="true"></span>
+      <span id="gesturego" class="block h-0 overflow-hidden" aria-hidden="true"></span>
+      <span id="fileflow" class="block h-0 overflow-hidden" aria-hidden="true"></span>
+
+      <!-- Spotlight Control Bar -->
+      <div id="suiteSpotlightAnchor" class="mb-4 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-extrabold" data-i18n="spotlight_badge">✨ 상세 스포트라이트</span>
+          <span id="spotlightCounterLabel" class="text-xs sm:text-sm font-extrabold text-slate-800 font-mono">1 / 11 · OverlayPic</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="stepSpotlightApp(-1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs transition-all" data-i18n="spotlight_prev">◀ 이전 앱</button>
+          <button type="button" onclick="stepSpotlightApp(1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs transition-all" data-i18n="spotlight_next">다음 앱 ▶</button>
+          <button type="button" onclick="jumpToStageApp(currentSpotlightApp)" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 border border-slate-700 font-bold text-xs transition-all inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-desktop text-sky-400 text-[11px]"></i>
+            <span data-i18n="spotlight_stage_jump">상단 가상 모니터에서 직접 조작 ↑</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Showcase Cards Wrapper (Single Active Spotlight Card Visible at a Time; All 11 Preserved in DOM for SEO) -->
+      <div id="suiteShowcaseList" class="flex flex-col">
 
       <!-- ================= 1. OverlayPic Section ================= -->
       <div id="overlaypic" data-suite-cat="pin_memo" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
@@ -2135,7 +2210,7 @@
       </div>
 
       <!-- ================= 2. AutoFlow RPA Section ================= -->
-      <div id="autoflow" data-suite-cat="automation" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden"><a id="imageflow"></a>
+      <div id="autoflow" data-suite-cat="automation" class="hidden bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-cyan-100/50 blur-3xl pointer-events-none"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-6">
@@ -2202,9 +2277,8 @@
       </div>
 
       <!-- ================= 3. MouseFlow AI Section ================= -->
-      <div id="mouseflow" data-suite-cat="automation" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
+      <div id="mouseflow" data-suite-cat="automation" class="hidden bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-violet-100/50 blur-3xl pointer-events-none"></div>
-        <span id="gesturego" class="absolute -top-24"></span>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-5">
             <div class="flex items-center gap-2 mb-4">
@@ -2254,7 +2328,7 @@
       </div>
 
       <!-- ================= 4. ExcelCompare Section ================= -->
-      <div id="excelcompare" data-suite-cat="data_analytics" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
+      <div id="excelcompare" data-suite-cat="data_analytics" class="hidden bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-emerald-100/50 blur-3xl pointer-events-none"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-5">
@@ -2305,7 +2379,7 @@
       </div>
 
       <!-- ================= 5. QueueClip Section ================= -->
-      <div id="queueclip" data-suite-cat="pin_memo" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
+      <div id="queueclip" data-suite-cat="pin_memo" class="hidden bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-blue-100/50 blur-3xl pointer-events-none"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-5">
@@ -2359,7 +2433,7 @@
       </div>
 
       <!-- ================= 6. FileHub AI Section ================= -->
-      <div id="filehub" data-suite-cat="file_win" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden"><a id="fileflow"></a>
+      <div id="filehub" data-suite-cat="file_win" class="hidden bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-indigo-100/50 blur-3xl pointer-events-none"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-5">
@@ -2410,7 +2484,7 @@
       </div>
 
       <!-- ================= 7. RadialDrop Section ================= -->
-      <div id="radialdrop" data-suite-cat="file_win" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
+      <div id="radialdrop" data-suite-cat="file_win" class="hidden bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-blue-100/50 blur-3xl pointer-events-none"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-5">
@@ -2464,7 +2538,7 @@
       </div>
 
       <!-- ================= 8. QuickPath Section ================= -->
-      <div id="quickpath" data-suite-cat="file_win" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
+      <div id="quickpath" data-suite-cat="file_win" class="hidden bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-amber-100/50 blur-3xl pointer-events-none"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-5">
@@ -2515,7 +2589,7 @@
       </div>
 
       <!-- ================= 9. WorkspaceSnap Section ================= -->
-      <div id="workspacesnap" data-suite-cat="file_win" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
+      <div id="workspacesnap" data-suite-cat="file_win" class="hidden bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-blue-100/50 blur-3xl pointer-events-none"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-5">
@@ -2569,7 +2643,7 @@
       </div>
 
       <!-- ================= 10. CsvChart Section ================= -->
-      <div id="csvchart" data-suite-cat="data_analytics" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
+      <div id="csvchart" data-suite-cat="data_analytics" class="hidden bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-cyan-100/50 blur-3xl pointer-events-none"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-5">
@@ -2626,7 +2700,7 @@
       </div>
 
       <!-- ================= 11. NoteCompx Section ================= -->
-      <div id="notecompx" data-suite-cat="pin_memo" class="bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
+      <div id="notecompx" data-suite-cat="pin_memo" class="hidden bento-card rounded-3xl p-5 sm:p-8 lg:p-12 border-slate-200 bg-white shadow-xl shadow-slate-200/50 relative overflow-hidden">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-indigo-100/50 blur-3xl pointer-events-none"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-5">
@@ -2687,83 +2761,12 @@
     </div>
   </section>
 
-  <!-- ================= INTEGRATED WORKFLOW (SYNERGY) ================= -->
-  <section class="py-24 relative border-t border-slate-200 bg-slate-100/60 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest text-cyan-700 bg-cyan-50 border border-cyan-200" data-i18n="synergy_badge">All-in-One Synergy</span>
-      <h2 class="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-6" data-i18n="synergy_title">
-        따로 써도 강력하고, 함께 쓰면 완전해집니다
-      </h2>
-      <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-16 leading-relaxed" data-i18n="synergy_desc">
-        FlowSuite의 유틸리티들은 당신의 데스크톱을 가장 완벽한 스마트 생산성 워크스테이션으로 탈바꿈시킵니다.
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left">
-        <div onclick="navigateToAppCard('overlaypic')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-amber-600 font-mono font-black text-lg mb-2">01. Reference</div>
-          <h4 class="font-bold text-slate-900 mb-2">OverlayPic</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_1">필요한 가이드 시안이나 데이터를 화면 위에 투명하게 띄워두고 작업합니다.</p>
-        </div>
-        <div onclick="navigateToAppCard('autoflow')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-cyan-600 font-mono font-black text-lg mb-2">02. Automate</div>
-          <h4 class="font-bold text-slate-900 mb-2">AutoFlow RPA</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_2">손이 많이 가는 반복 클릭과 시스템 입력을 노코드 순서도로 대신 처리합니다.</p>
-        </div>
-        <div onclick="navigateToAppCard('mouseflow')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-violet-600 font-mono font-black text-lg mb-2">03. Control</div>
-          <h4 class="font-bold text-slate-900 mb-2">MouseFlow AI</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_3">마우스 제스처로 작업 창들을 순식간에 정렬하고 필요한 툴을 바로 띄웁니다.</p>
-        </div>
-        <div onclick="navigateToAppCard('excelcompare')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-emerald-600 font-mono font-black text-lg mb-2">04. Compare</div>
-          <h4 class="font-bold text-slate-900 mb-2">ExcelCompare</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_4">대용량 엑셀 시트의 변경점을 0.1초 만에 추적하고 원본 셀과 실시간 검증합니다.</p>
-        </div>
-        <div onclick="navigateToAppCard('queueclip')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-blue-600 font-mono font-black text-lg mb-2">05. Clipboard</div>
-          <h4 class="font-bold text-slate-900 mb-2">QueueClip</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_5">복사한 순서대로 터보 자동 붙여넣기로 대량 반복 입력을 광속 처리합니다.</p>
-        </div>
-        <div onclick="navigateToAppCard('filehub')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-indigo-600 font-mono font-black text-lg mb-2">06. Dispatch</div>
-          <h4 class="font-bold text-slate-900 mb-2">FileHub AI</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_6">완성된 결과물과 다운로드 파일들을 0.1초 만에 감시하여 최적 폴더로 자동 분류합니다.</p>
-        </div>
-        <div onclick="navigateToAppCard('radialdrop')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-blue-600 font-mono font-black text-lg mb-2">07. Gesture Drop</div>
-          <h4 class="font-bold text-slate-900 mb-2">RadialDrop</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_7">드래그 중인 파일들을 360° 휠과 임시 선반에 빠르게 수납해 한 번에 옮깁니다.</p>
-        </div>
-        <div onclick="navigateToAppCard('quickpath')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-amber-600 font-mono font-black text-lg mb-2">08. Teleport</div>
-          <h4 class="font-bold text-slate-900 mb-2">QuickPath</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_8">파일 열기·저장 대화상자를 작업 중이던 탐색기 위치로 즉시 순간이동시킵니다.</p>
-        </div>
-        <div onclick="navigateToAppCard('workspacesnap')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-blue-600 font-mono font-black text-lg mb-2">09. Workspace</div>
-          <h4 class="font-bold text-slate-900 mb-2">WorkspaceSnap</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_9">듀얼 모니터 창 배치와 브라우저 멀티탭·탐색기 폴더를 단축키 한 번으로 0.1초 복원합니다.</p>
-        </div>
-        <div onclick="navigateToAppCard('csvchart')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-cyan-600 font-mono font-black text-lg mb-2">10. Waveform</div>
-          <h4 class="font-bold text-slate-900 mb-2">CsvChart</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_10">수백만 행 대용량 CSV·센서 로그를 다중 Y축 파형과 A–B 계측 커서로 즉시 분석합니다.</p>
-        </div>
-        <div onclick="navigateToAppCard('notecompx')" class="bento-card rounded-2xl p-6 bg-white border border-slate-200 shadow-md cursor-pointer">
-          <div class="text-indigo-600 font-mono font-black text-lg mb-2">11. Teleprompter</div>
-          <h4 class="font-bold text-slate-900 mb-2">NoteCompx</h4>
-          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="syn_11">화면공유에 찍히지 않는 1줄 스텔스 미니바 프롬프터와 본문 Diff 비교로 발표·회의를 완성합니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= COMMUNITY & FEEDBACK (COMMENTS) ================= -->
-  <section id="feedback" class="py-24 relative border-t border-slate-200 bg-slate-50 overflow-hidden">
+  <section id="feedback" class="py-12 sm:py-16 relative border-t border-slate-200 bg-slate-50 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-700 font-mono text-xs font-bold uppercase tracking-widest" data-i18n="fb_badge">
           COMMUNITY & FEEDBACK
         </span>
@@ -2938,7 +2941,7 @@
   </section>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="bg-slate-100 border-t border-slate-200 py-12 text-slate-500 text-sm overflow-hidden">
+  <footer class="bg-slate-100 border-t border-slate-200 py-8 text-slate-500 text-sm overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
         <img src="assets/AppIcon_71x71.png" alt="Logo" class="w-8 h-8 rounded-xl border border-slate-200 shadow-sm" />
@@ -3044,7 +3047,12 @@
         strip_notecompx: "상단 도킹 1줄 미니바 메모장 &amp; 화면공유 투명 스텔스 프롬프터",
         suite_badge: "Product Lineup",
         suite_title: "FlowSuite 11대 핵심 유틸리티 라인업",
-        suite_desc: "핵심 기본 기능을 무료로 바로 이용할 수 있으며, 필요에 따라 합리적인 평생 소장 프로 에디션을 선택할 수 있습니다.",
+        suite_desc: "원하는 앱 카드를 클릭하면 바로 아래 상세 스포트라이트에서 3단계 비주얼 가이드·시연 영상·무료 다운로드를 한눈에 확인할 수 있습니다.",
+        bento_active_badge: "열림 ▼",
+        spotlight_badge: "✨ 상세 스포트라이트",
+        spotlight_prev: "◀ 이전 앱",
+        spotlight_next: "다음 앱 ▶",
+        spotlight_stage_jump: "상단 가상 모니터에서 직접 조작 ↑",
         imageflow_sub: "(오토플로우 RPA)",
         imageflow_desc: "<strong>\"선만 연결하면 완성되는 노코드 화면 자동화\"</strong><br />복잡한 코딩(Script) 없이 화면 이미지를 마우스로 지정하고 선만 연결하면 알아서 동작하는 비주얼 순서도 기반 업무 자동화 도구입니다. ERP 자동 로그인, 엑셀/웹 반복 클릭, 화면 감지 클릭을 손쉽게 구현합니다.",
         if_version_tag: "v1.0.15 최신 버전 • Windows 10/11",
@@ -3414,7 +3422,12 @@
         strip_notecompx: "Screen-edge 1-line mini-bar note & screen-share invisible stealth teleprompter",
         suite_badge: "Product Lineup",
         suite_title: "FlowSuite 11 Core Utilities Lineup",
-        suite_desc: "Start free with essential core features, with optional lifetime Pro upgrade available.",
+        suite_desc: "Click any utility card below to instantly inspect its 3-step visual guide, demo video, and free download right underneath.",
+        bento_active_badge: "OPEN ▼",
+        spotlight_badge: "✨ App Spotlight",
+        spotlight_prev: "◀ Prev App",
+        spotlight_next: "Next App ▶",
+        spotlight_stage_jump: "Try Live on Virtual Monitor ↑",
         imageflow_sub: "(AutoFlow RPA)",
         imageflow_desc: "<strong>\"Zero-Code Screen Automation by Connecting Lines\"</strong><br />A flowchart-based automation tool that captures screen images and connects nodes without writing a single line of script. Easily automate ERP logins, Excel/web clicking, and visual triggers.",
         if_version_tag: "v1.0.15 Latest • Windows 10/11",
@@ -3705,7 +3718,23 @@
     };
 
     let currentLang = 'ko';
-    let currentSuiteCat = 'all';
+    const SUITE_APP_ORDER = ['overlaypic', 'autoflow', 'mouseflow', 'excelcompare', 'queueclip', 'filehub', 'radialdrop', 'quickpath', 'workspacesnap', 'csvchart', 'notecompx'];
+    const SUITE_APP_META = {
+      overlaypic: { name: 'OverlayPic', cat: 'pin_memo' },
+      autoflow: { name: 'AutoFlow RPA', cat: 'automation' },
+      mouseflow: { name: 'MouseFlow AI', cat: 'automation' },
+      excelcompare: { name: 'ExcelCompare', cat: 'data_analytics' },
+      queueclip: { name: 'QueueClip', cat: 'pin_memo' },
+      filehub: { name: 'FileHub AI', cat: 'file_win' },
+      radialdrop: { name: 'RadialDrop', cat: 'file_win' },
+      quickpath: { name: 'QuickPath', cat: 'file_win' },
+      workspacesnap: { name: 'WorkspaceSnap', cat: 'file_win' },
+      csvchart: { name: 'CsvChart', cat: 'data_analytics' },
+      notecompx: { name: 'NoteCompx', cat: 'pin_memo' }
+    };
+    const SUITE_ALIAS_MAP = { imageflow: 'autoflow', fileflow: 'filehub', gesturego: 'mouseflow' };
+    let currentSpotlightApp = 'overlaypic';
+    let currentSuiteCategory = 'all';
 
     // ================= HEADER MEGA-MENU, MOBILE DRAWER & SUITE CATEGORY FILTER =================
     let megaMenuCloseTimer = null;
@@ -3825,7 +3854,7 @@
       const bar = document.getElementById('suiteFilterStatusBar');
       const txt = document.getElementById('suiteFilterStatusText');
       if (!bar || !txt) return;
-      if (currentSuiteCat === 'all') {
+      if (currentSuiteCategory === 'all') {
         bar.classList.add('hidden');
         return;
       }
@@ -3835,7 +3864,7 @@
         automation: { ko: '⚡ 자동화·마우스 (2종)', en: '⚡ RPA & Mouse (2 apps)' },
         pin_memo: { ko: '📌 화면핀·메모·복붙 (3종)', en: '📌 Pin, Note & Clip (3 apps)' }
       };
-      const meta = catNames[currentSuiteCat];
+      const meta = catNames[currentSuiteCategory];
       if (meta) {
         txt.textContent = currentLang === 'en'
           ? `Showing ${meta.en}`
@@ -3844,35 +3873,151 @@
       bar.classList.remove('hidden');
     }
 
-    function filterSuiteCategory(cat) {
-      currentSuiteCat = cat || 'all';
+    function getVisibleCategoryApps() {
+      if (currentSuiteCategory === 'all') return SUITE_APP_ORDER.slice();
+      return SUITE_APP_ORDER.filter(id => {
+        const card = document.querySelector(`#quickCardsGrid [data-bento-app="${id}"]`);
+        const cCat = card ? card.getAttribute('data-suite-cat') : (SUITE_APP_META[id] && SUITE_APP_META[id].cat);
+        return cCat === currentSuiteCategory;
+      });
+    }
+
+    function updateSpotlightCounter() {
+      const lbl = document.getElementById('spotlightCounterLabel');
+      if (!lbl) return;
+      const visibleApps = getVisibleCategoryApps();
+      const idx = Math.max(0, visibleApps.indexOf(currentSpotlightApp));
+      const total = visibleApps.length || SUITE_APP_ORDER.length;
+      const appName = (SUITE_APP_META[currentSpotlightApp] && SUITE_APP_META[currentSpotlightApp].name) || currentSpotlightApp;
+      lbl.textContent = `${idx + 1} / ${total} · ${appName}`;
+    }
+
+    function applyBentoCategoryVisibility() {
       document.querySelectorAll('.suite-cat-tab').forEach(btn => {
         const bCat = btn.getAttribute('data-suite-tab');
-        btn.classList.toggle('active', bCat === currentSuiteCat);
+        btn.classList.toggle('active', bCat === currentSuiteCategory);
       });
-      document.querySelectorAll('[data-suite-cat]').forEach(card => {
+      document.querySelectorAll('#quickCardsGrid [data-suite-cat]').forEach(card => {
         const cCat = card.getAttribute('data-suite-cat');
-        if (currentSuiteCat === 'all') {
+        if (currentSuiteCategory === 'all') {
           card.classList.remove('hidden');
         } else {
-          card.classList.toggle('hidden', cCat !== currentSuiteCat);
+          card.classList.toggle('hidden', cCat !== currentSuiteCategory);
         }
       });
       updateSuiteFilterBanner();
     }
 
+    function selectSpotlightApp(appId, shouldScroll = false, evt = null) {
+      if (evt && typeof evt.preventDefault === 'function') {
+        evt.preventDefault();
+      }
+      const targetId = SUITE_ALIAS_MAP[appId] || appId;
+      if (!SUITE_APP_ORDER.includes(targetId)) return;
+
+      const targetBento = document.querySelector(`#quickCardsGrid [data-bento-app="${targetId}"]`);
+      const targetCat = targetBento ? targetBento.getAttribute('data-suite-cat') : (SUITE_APP_META[targetId] && SUITE_APP_META[targetId].cat);
+      if (currentSuiteCategory !== 'all' && targetCat !== currentSuiteCategory) {
+        currentSuiteCategory = 'all';
+        applyBentoCategoryVisibility();
+      }
+
+      currentSpotlightApp = targetId;
+
+      SUITE_APP_ORDER.forEach(id => {
+        const showcaseCard = document.getElementById(id);
+        if (showcaseCard) {
+          showcaseCard.classList.toggle('hidden', id !== targetId);
+        }
+      });
+
+      document.querySelectorAll('#quickCardsGrid [data-bento-app]').forEach(card => {
+        const isActive = card.getAttribute('data-bento-app') === targetId;
+        card.classList.toggle('spotlight-active', isActive);
+        card.classList.toggle('ring-2', isActive);
+        card.classList.toggle('ring-blue-600', isActive);
+        card.classList.toggle('border-blue-500', isActive);
+        card.classList.toggle('bg-blue-50/40', isActive);
+        card.classList.toggle('shadow-md', isActive);
+        card.setAttribute('aria-current', isActive ? 'true' : 'false');
+        const ind = card.querySelector('[data-bento-indicator]');
+        if (ind) {
+          ind.classList.toggle('hidden', !isActive);
+          ind.classList.toggle('inline-flex', isActive);
+        }
+      });
+
+      const quickBar = document.getElementById('headerQuickAppBar');
+      document.querySelectorAll('#headerQuickAppBar [data-header-app]').forEach(pill => {
+        const isActive = pill.getAttribute('data-header-app') === targetId;
+        if (isActive) {
+          pill.className = 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-bold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm';
+          pill.setAttribute('aria-current', 'true');
+          if (shouldScroll && quickBar) {
+            const targetLeft = pill.offsetLeft - (quickBar.clientWidth / 2) + (pill.offsetWidth / 2);
+            quickBar.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          }
+        } else {
+          pill.className = 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] leading-4 font-semibold border transition-all bg-white hover:bg-blue-50 text-slate-700 border-slate-200/90';
+          pill.setAttribute('aria-current', 'false');
+        }
+      });
+
+      updateSpotlightCounter();
+
+      const spotlightAnchor = document.getElementById('suiteSpotlightAnchor');
+      if (shouldScroll && spotlightAnchor) {
+        spotlightAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (evt && spotlightAnchor) {
+        const rect = spotlightAnchor.getBoundingClientRect();
+        if (rect.top > window.innerHeight - 80) {
+          spotlightAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function stepSpotlightApp(delta) {
+      const visibleApps = getVisibleCategoryApps();
+      if (!visibleApps.length) return;
+      const curIdx = visibleApps.indexOf(currentSpotlightApp);
+      const baseIdx = curIdx >= 0 ? curIdx : 0;
+      const nextIdx = (baseIdx + delta + visibleApps.length) % visibleApps.length;
+      selectSpotlightApp(visibleApps[nextIdx], false);
+    }
+
+    function filterSuiteCategory(cat) {
+      currentSuiteCategory = cat || 'all';
+      applyBentoCategoryVisibility();
+      if (currentSuiteCategory !== 'all') {
+        const visibleApps = getVisibleCategoryApps();
+        if (visibleApps.length > 0 && !visibleApps.includes(currentSpotlightApp)) {
+          selectSpotlightApp(visibleApps[0], false);
+          return;
+        }
+      }
+      updateSpotlightCounter();
+    }
+
     function navigateToAppCard(appId) {
       closeMegaMenu();
       closeMobileMenu();
-      const aliasMap = { imageflow: 'autoflow', fileflow: 'filehub', gesturego: 'mouseflow' };
-      const resolvedId = aliasMap[appId] || appId;
-      const target = document.getElementById(resolvedId);
-      if (!target) return;
-      if (target.classList.contains('hidden')) {
-        filterSuiteCategory('all');
-      }
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      selectSpotlightApp(appId, true);
     }
+
+    function handleAppHashNavigation() {
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+      if (!rawHash) return false;
+      const resolved = SUITE_ALIAS_MAP[rawHash] || rawHash;
+      if (SUITE_APP_ORDER.includes(resolved)) {
+        navigateToAppCard(rawHash);
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener('hashchange', () => {
+      handleAppHashNavigation();
+    });
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -3923,6 +4068,7 @@
       });
 
       updateSuiteFilterBanner();
+      updateSpotlightCounter();
       if (typeof syncStageLanguage === 'function') syncStageLanguage(lang);
 
       localStorage.setItem('flowsuite_lang_v2', lang);
@@ -4225,6 +4371,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      selectSpotlightApp('overlaypic', false);
       renderComments();
       const savedLang = localStorage.getItem('flowsuite_lang_v2');
       if (savedLang === 'en') {
@@ -4232,6 +4379,7 @@
       } else {
         setLanguage('ko');
       }
+      handleAppHashNavigation();
     });
   </script>
 
